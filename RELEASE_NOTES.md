@@ -13,6 +13,12 @@ Author: Ethan. December 2026. Analysis revision 7; extraction remains 6.
   and every export say the category is not checked.
 - Older reviews are marked historical and keep their results and decisions.
 
+- Tracked-change DOCX: accepted instead of rejected. The source view shows insertions
+  and deletions distinctly. Each review analyzes the proposed or the original version,
+  chosen by the reviewer; citations, exports and comparison use that version. Original
+  bytes are unchanged. Cell-level table revisions are still rejected. Extraction
+  revision stays 6: untracked files extract exactly as before.
+
 Method and limits: docs/legal-evaluation.md and evidence/rule-coverage/.
 These are clause-detection counts, not legal accuracy. No independent lawyer review.
 

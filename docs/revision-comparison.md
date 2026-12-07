@@ -4,8 +4,9 @@ Author: Ethan. October 28, 2026.
 
 Select the earlier document and choose **Upload revision**. Upload a clean TXT,
 text-based PDF, or supported DOCX. The app saves a separate original and links it
-to the earlier document. Resolve Word tracked changes first. This feature compares
-two saved reviews; it does not interpret a pre-marked redline or apply edits.
+to the earlier document. A DOCX with tracked changes is accepted: review its proposed or
+original version (see the README). This feature compares two saved reviews; it does
+not apply edits or produce a redline.
 
 Run a review of the new upload, then open **Revisions**. Choose the earlier
 document and baseline review. The selected main review is the after version.
@@ -51,7 +52,7 @@ or in the wrong order, provide a corrected source instead of confirming it.
 
 DOCX automatic numbering, content-bearing headers/footers, special symbols and
 linked subdocuments are rejected because body-only text could omit them. Existing
-rejections for tracked changes, hidden text, fields, notes and drawings remain.
+rejections for hidden text, fields, notes and drawings remain.
 Use a text-based PDF showing the complete contract, or convert numbering to literal
 text. Literal section numbers remain exact; nothing invents missing section labels.
 

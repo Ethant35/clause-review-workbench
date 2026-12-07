@@ -61,6 +61,8 @@ class YAMLInput(Strict):
 
 class ReviewInput(Strict):
     playbook_id: str
+    # Required for tracked-change DOCX documents; rejected for all others.
+    text_version: Literal["proposed", "original"] | None = None
 
 class Decision(Strict):
     status: Literal["accepted", "rejected", "unresolved"] | None = None

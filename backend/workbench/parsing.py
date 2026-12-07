@@ -39,6 +39,7 @@ def extract(data: bytes):
     visual_check = {"status": "NOT_REQUIRED", "manifest_sha256": None}
     image_manifest = []
     block_metadata = []
+    tracked = False
     if data.startswith(b"%PDF-"):
         fmt = "pdf"
         try:
@@ -169,8 +170,12 @@ def extract(data: bytes):
                             raise ParseError("DOCX headers or footers contain content that body extraction would omit. Supply a text-based PDF with all terms visible.")
                 if any(e.tag in {ns + "sym", ns + "subDoc"} for e in xml.iter()):
                     raise ParseError("DOCX symbols or linked subdocuments cannot be extracted faithfully. Supply a text-based PDF.")
-                if any(e.tag in {ns + x for x in ("ins", "del", "moveFrom", "moveTo", "moveFromRangeStart", "moveToRangeStart")} for e in xml.iter()):
-                    raise ParseError("Tracked changes and moved-text revisions are unsupported. Resolve revisions before upload.")
+                tracked = any(e.tag in {ns + x for x in ("ins", "del", "moveFrom", "moveTo")} for e in xml.iter())
+                if any(e.tag in {ns + x for x in ("cellIns", "cellDel", "cellMerge")} for e in xml.iter()):
+                    raise ParseError("Tracked table-cell insertions, deletions or merges are unsupported. Resolve those revisions before upload.")
+                if any(e.tag == ns + "delInstrText" for e in xml.iter()):
+                    raise ParseError("DOCX fields, drawings, or embedded objects are unsupported; their visible content may not match extracted text.")
+                formatting_revisions = any(e.tag in {ns + x for x in ("rPrChange", "pPrChange", "sectPrChange", "tblPrChange", "trPrChange", "tcPrChange", "numberingChange")} for e in xml.iter())
                 if any(e.tag in {ns + "txbxContent", ns + "altChunk"} for e in xml.iter()):
                     raise ParseError("DOCX text boxes or embedded text imports are unsupported. Supply a text-based PDF.")
                 if any(e.tag == ns + "sdt" for e in xml.iter()):
@@ -249,6 +254,7 @@ def extract(data: bytes):
                     for e in xml.iter()
                 )
             doc = Document(BytesIO(data))
+            tracked_paragraphs = []
             # Preserve XML document order, including paragraphs inside table cells.
             from docx.text.paragraph import Paragraph
             for i, elem in enumerate(doc.element.body.iter(ns + "p"), 1):
@@ -266,6 +272,20 @@ def extract(data: bytes):
                     num_id = num.find(ns + "numId")
                     if num_id is None or num_id.get(ns + "val") != "0":
                         raise ParseError("DOCX automatic numbering is unsupported because section labels would be lost. Supply a text-based PDF or convert numbering to literal text.")
+                if tracked:
+                    kind = "heading" if p.style and p.style.name.startswith(("Heading", "Title")) else "paragraph"
+                    location, metadata = f"Paragraph {i}", {}
+                    cell = next((a for a in elem.iterancestors() if a.tag == ns + "tc"), None)
+                    if cell is not None:
+                        row = cell.getparent()
+                        table = row.getparent()
+                        table_number = list(doc.element.body.iter(ns + "tbl")).index(table) + 1
+                        row_number = list(table.iterchildren(ns + "tr")).index(row) + 1
+                        cell_number = list(row.iterchildren(ns + "tc")).index(cell) + 1
+                        metadata = {"table": table_number, "row": row_number, "cell": cell_number}
+                        location += f" · Table {table_number}, row {row_number}, cell {cell_number}"
+                    tracked_paragraphs.append(_tracked_paragraph(elem, ns, kind, location, metadata))
+                    continue
                 if p.text.strip():
                     kind = "heading" if p.style and p.style.name.startswith(("Heading", "Title")) else "paragraph"
                     location = f"Paragraph {i}"
@@ -281,6 +301,9 @@ def extract(data: bytes):
                         location += f" · Table {table_number}, row {row_number}, cell {cell_number}"
                     rows.append((p.text, None, kind, location))
                     block_metadata.append(metadata)
+            if tracked:
+                rows, block_metadata, tracked_changes = _tracked_views(tracked_paragraphs, formatting_revisions)
+                warnings.append(tracked_changes["summary"])
             warnings.append("DOCX anchors use body paragraph order, including table cells. Cell order does not establish how headings or merged cells qualify terms; compare the original table.")
             if has_comments:
                 warnings.append("DOCX comments are not analyzed. Verify the original for additional terms or review context.")
@@ -303,13 +326,148 @@ def extract(data: bytes):
                 rows.append((line, None, "heading" if len(line) < 80 and line.isupper() else "paragraph", f"Line {i}"))
     if not rows:
         raise ParseError("Document is empty or contains no extractable text. OCR is unsupported.")
+    text, blocks = _build_blocks(rows, block_metadata, "b")
+    result = dict(extraction_revision=EXTRACTION_REVISION, format=fmt, text=text, blocks=blocks, warnings=warnings, visual_check=visual_check, image_manifest=image_manifest)
+    if fmt == "docx" and tracked:
+        original_rows, original_metadata = tracked_changes.pop("original_rows")
+        # Everything may be a proposed insertion; the original version is then empty.
+        original_text, original_blocks = _build_blocks(original_rows, original_metadata, "o") if original_rows else ("", [])
+        tracked_changes["views"] = {"original": {"text": original_text, "blocks": original_blocks}}
+        result["tracked_changes"] = tracked_changes
+    return result
+
+
+def _build_blocks(rows, block_metadata, prefix):
     if len(rows) > MAX_BLOCKS or sum(len(x[0]) for x in rows) > MAX_TEXT:
         raise ParseError("Extracted text exceeds the processing limit (300,000 characters / 5,000 blocks).")
     blocks = []
     offset = 0
     for i, (text, page, kind, location) in enumerate(rows, 1):
-        blocks.append(dict(id=f"b{i}", text=text, start=offset, end=offset + len(text), page=page, kind=kind, location=location))
+        blocks.append(dict(id=f"{prefix}{i}", text=text, start=offset, end=offset + len(text), page=page, kind=kind, location=location))
         if block_metadata:
             blocks[-1].update(block_metadata[i - 1])
         offset += len(text) + 2
-    return dict(extraction_revision=EXTRACTION_REVISION, format=fmt, text="\n\n".join(x[0] for x in rows), blocks=blocks, warnings=warnings, visual_check=visual_check, image_manifest=image_manifest)
+    return "\n\n".join(x[0] for x in rows), blocks
+
+
+# Tracked changes. Text follows python-docx run semantics (w:t, w:tab, w:br,
+# w:cr, w:noBreakHyphen, w:ptab), plus w:delText for deleted runs. A run inside
+# w:ins/w:moveTo is inserted; inside w:del/w:moveFrom it is deleted; a run inside
+# both was inserted and then deleted and belongs to neither version. Row-level
+# insert/delete marks apply to every run in the row. A deleted paragraph mark joins
+# the paragraph with the next one in the proposed version; an inserted mark joins
+# them in the original version.
+TEXT_TAGS = ("br", "cr", "noBreakHyphen", "ptab", "t", "tab")
+
+
+def _tracked_paragraph(elem, ns, kind, location, metadata):
+    row = next((a for a in elem.iterancestors() if a.tag == ns + "tr"), None)
+    row_insert = row is not None and row.find(ns + "trPr/" + ns + "ins") is not None
+    row_delete = row is not None and row.find(ns + "trPr/" + ns + "del") is not None
+    segments = []
+    for run in elem.iter(ns + "r"):
+        inserted, deleted, moved, info = row_insert, row_delete, False, {}
+        for ancestor in run.iterancestors():
+            if ancestor is elem:
+                break
+            name = ancestor.tag[len(ns):] if ancestor.tag.startswith(ns) else ""
+            if name in {"ins", "moveTo"}:
+                inserted = True
+            elif name in {"del", "moveFrom"}:
+                deleted = True
+            else:
+                continue
+            moved = moved or name.startswith("move")
+            info.setdefault("author", ancestor.get(ns + "author"))
+            info.setdefault("date", ancestor.get(ns + "date"))
+        text = "".join(
+            (child.text or "") if child.tag == ns + "delText" else str(child)
+            for child in run if child.tag in {ns + t for t in TEXT_TAGS} | {ns + "delText"}
+        )
+        if not text:
+            continue
+        status = ("inserted_then_deleted" if inserted and deleted else "insert" if inserted
+                  else "delete" if deleted else "equal")
+        segment = {"kind": status, "text": text}
+        if moved:
+            segment["moved"] = True
+        segment.update({k: v for k, v in info.items() if v})
+        if segments and {k: v for k, v in segments[-1].items() if k != "text"} == {k: v for k, v in segment.items() if k != "text"}:
+            segments[-1]["text"] += text
+        else:
+            segments.append(segment)
+    mark = elem.find(ns + "pPr/" + ns + "rPr")
+    return {"kind": kind, "location": location, "metadata": metadata, "segments": segments,
+            "parent": elem.getparent(),
+            "mark_inserted": row_insert or (mark is not None and mark.find(ns + "ins") is not None),
+            "mark_deleted": row_delete or (mark is not None and mark.find(ns + "del") is not None)}
+
+
+def _tracked_view(paragraphs, version, prefix):
+    keep = {"proposed": {"equal", "insert"}, "original": {"equal", "delete"}}[version]
+    joins = "mark_deleted" if version == "proposed" else "mark_inserted"
+    rows, metadata, block_for = [], [], [None] * len(paragraphs)
+    unit = []
+    for index, paragraph in enumerate(paragraphs):
+        unit.append(index)
+        following = paragraphs[index + 1] if index + 1 < len(paragraphs) else None
+        if paragraph[joins] and following is not None and following["parent"] is paragraph["parent"]:
+            continue
+        text = "".join(s["text"] for i in unit for s in paragraphs[i]["segments"] if s["kind"] in keep)
+        if text.strip():
+            first = paragraphs[unit[0]]
+            rows.append((text, None, first["kind"], first["location"]))
+            metadata.append(first["metadata"])
+            for i in unit:
+                block_for[i] = f"{prefix}{len(rows)}"
+        unit = []
+    return rows, metadata, block_for
+
+
+def _tracked_views(paragraphs, formatting_revisions):
+    rows, metadata, proposed_ids = _tracked_view(paragraphs, "proposed", "b")
+    original_rows, original_metadata, original_ids = _tracked_view(paragraphs, "original", "o")
+    counts = {"insertions": 0, "deletions": 0, "moves": 0}
+    redline = []
+    for paragraph, proposed_id, original_id in zip(paragraphs, proposed_ids, original_ids):
+        if not paragraph["segments"]:
+            continue
+        for segment in paragraph["segments"]:
+            if segment.get("moved"):
+                counts["moves"] += segment["kind"] == "insert"
+            elif segment["kind"] == "insert":
+                counts["insertions"] += 1
+            elif segment["kind"] in {"delete", "inserted_then_deleted"}:
+                counts["deletions"] += 1
+        redline.append({"location": paragraph["location"], "kind": paragraph["kind"], **paragraph["metadata"],
+                        "segments": paragraph["segments"], "proposed_block": proposed_id, "original_block": original_id,
+                        "paragraph_mark": "inserted" if paragraph["mark_inserted"] else "deleted" if paragraph["mark_deleted"] else None})
+    summary = (f"This DOCX contains tracked changes ({counts['insertions']} insertions, {counts['deletions']} deletions, "
+               f"{counts['moves']} moves). Each review analyzes one version: proposed (all changes accepted) or "
+               "original (all changes rejected). Citations point to that version's text. The original file is unchanged.")
+    if formatting_revisions:
+        summary += " Formatting-only revisions are not shown."
+    return rows, metadata, {**counts, "summary": summary, "formatting_revisions": formatting_revisions,
+                            "paragraphs": redline, "original_rows": (original_rows, original_metadata)}
+
+
+def document_view(document, version=None):
+    """Return the document as analyzed for one text version.
+
+    Documents without tracked changes have one version (None). Tracked DOCX
+    documents must name "proposed" or "original"; the top-level text is the
+    proposed version and the original version is stored separately.
+    """
+    tracked = document.get("tracked_changes")
+    if not tracked:
+        if version is not None:
+            raise ValueError("This document has no tracked changes; it has one text version.")
+        return document
+    if version == "proposed":
+        return document
+    if version == "original":
+        view = tracked["views"]["original"]
+        if not view["blocks"]:
+            raise ValueError("The original version (all tracked changes rejected) has no text to analyze.")
+        return {**document, "text": view["text"], "blocks": view["blocks"]}
+    raise ValueError("Choose the proposed or original version of this tracked-change document.")
