@@ -75,7 +75,8 @@ def run(output, browser_check):
             pb = yaml.safe_load(client.get('/api/playbooks/commercial').json()['yaml'])
             policies = {}
             for rule_id in {c['rule_id'] for c in manifest['cases']}:
-                focused = {**pb, 'name': 'Interaction acceptance '+rule_id, 'rules': [r for r in pb['rules'] if r['id'] == rule_id]}
+                withdrawn = yaml.safe_load((ROOT/'corpus/interactions/withdrawn-rules.yaml').read_text())['rules']
+                focused = {**pb, 'name': 'Interaction acceptance '+rule_id, 'rules': [r for r in pb['rules'] + withdrawn if r['id'] == rule_id][:1]}
                 response = client.post('/api/playbooks', json={'yaml': yaml.safe_dump(focused)})
                 response.raise_for_status(); policies[rule_id] = response.json()['id']
             for case in manifest['cases']:

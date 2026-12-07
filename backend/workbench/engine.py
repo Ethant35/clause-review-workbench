@@ -6,7 +6,7 @@ DEADLINE = ContextVar("review_deadline", default=float("inf"))
 import regex
 from .models import Playbook
 from .relations import analyze_relations
-from .safety import context_reason, assignment_prohibition, renewal_supported
+from .safety import context_reason, assignment_prohibition, renewal_supported, damages_exclusion_only, WITHDRAWN_RULES
 
 _TERM_NUMBER = r"(?:\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?"
 _AGREEMENT_SCOPE = r"\b(?:this|the)\s+(?:(?:mutual|nondisclosure)\s+)?(?:agreement|contract|nda)\b"
@@ -195,6 +195,11 @@ def analyze(document, playbook: Playbook):
     DEADLINE.set(time.monotonic() + 5)
     issues, checks = [], []
     for rule in playbook.rules:
+        if rule.id in WITHDRAWN_RULES:
+            # Not analyzed: no findings, no match result, no related-clause effects.
+            checks.append(dict(rule_id=rule.id, category=rule.category, outcome="WITHDRAWN",
+                               properties={"withdrawn": True, "reason": WITHDRAWN_RULES[rule.id]["reason"]}))
+            continue
         blocks = [b for b in document["blocks"] if any_match(rule.presence, b["text"])]
         term_statuses = {}
         term_sentences = {}
@@ -236,6 +241,13 @@ def analyze(document, playbook: Playbook):
             # Do not mistake a cap for absence when an exception shares its block.
             blocks = [b for b in document["blocks"] if any_match(rule.presence, b["text"]) or
                       matches(r"(?:aggregate|total|overall) liability.{0,160}(?:cap|limit|exceed)", b["text"])]
+        exclusions_only = False
+        if rule.id == "liability-cap":
+            # Damages-type exclusions are located but not tested as a cap.
+            exclusions = [b for b in blocks if b["kind"] != "heading" and damages_exclusion_only(normalized(b["text"]))]
+            exclusions_only = bool(exclusions) and len(exclusions) == len(blocks)
+            if not exclusions_only:
+                blocks = [b for b in blocks if b not in exclusions]
         props = {}
         outcome = "NOT_APPLICABLE"
         if not blocks and rule.required:
@@ -268,16 +280,6 @@ def analyze(document, playbook: Playbook):
                         good.append(block)
             if rule.id == "automatic-renewal":
                 good = [b for b in good if renewal_supported(normalized(b["text"]))]
-            if rule.id == "termination-convenience":
-                # Headings, consequences of termination, or a notice clause in
-                # another sentence cannot donate a convenience right.
-                good = [b for b in good if any(
-                    matches(r"\b(?:may|can|right to)\s+terminate\b", sentence)
-                    and any_match(rule.presence, sentence)
-                    and all(any_match(group, sentence) for group in rule.acceptable_all)
-                    and not context_reason(rule.id, normalized(sentence))
-                    for sentence in regex.split(r"[.;]\s*", b["text"]) if sentence.strip()
-                )]
             if rule.id == "liability-cap":
                 cap = next((b for b in substantive if matches(r"(?:capped|not exceed|limited to).{0,100}(?:the )?fees (?:paid|payable)", b["text"])), None)
                 cap = cap if not contextual else None
@@ -285,7 +287,10 @@ def analyze(document, playbook: Playbook):
                 if cap:
                     period = regex.search(r"(?:preceding|prior|previous|last)\s+(\d+)\s+months|(?P<before>\d+)\s+months before", normalized(cap["text"]), regex.I)
                     props["period_months"] = int(period[1] or period["before"]) if period else None
-            if contextual:
+            if exclusions_only:
+                outcome = "NEEDS_REVIEW"
+                issues.append(make_issue(rule, blocks[0], "Only an exclusion of certain damage types was located; no monetary liability cap was located. Check the complete agreement, including defined terms and schedules.", "NEEDS_REVIEW"))
+            elif contextual:
                 block, reason = contextual
                 outcome = "NEEDS_REVIEW"
                 issues.append(make_issue(rule, block, reason + " The lexical match does not establish compliance or an affirmative adverse term.", "NEEDS_REVIEW"))
@@ -310,7 +315,8 @@ def analyze(document, playbook: Playbook):
         checks.append(dict(rule_id=rule.id, category=rule.category, outcome=outcome, properties=props))
     rule_by_id = {r.id: r for r in playbook.rules}
     relation_responses = {}
-    for relation in analyze_relations(document, playbook.rules, matches, normalized):
+    supported_rules = [r for r in playbook.rules if r.id not in WITHDRAWN_RULES]
+    for relation in analyze_relations(document, supported_rules, matches, normalized):
         rule_id, primary = relation.pop("rule_id"), relation.pop("primary")
         check = next(c for c in checks if c["rule_id"] == rule_id)
         issue = next((i for i in issues if i["rule_id"] == rule_id and not i["absence"]), None)

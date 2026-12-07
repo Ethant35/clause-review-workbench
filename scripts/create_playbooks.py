@@ -34,9 +34,8 @@ refine("confidentiality-exclusions", presence=[r"confidential information does n
 refine("permitted-disclosures", presence=[r"compelled|disclos.{0,60}(?:law|court)|permitted disclosures"], acceptable_all=[[r"compelled|required by law|court order|law requires"], [r"(?:advance|prior|prompt) (?:written )?notice"]])
 refine("term-expiration", presence=[r"(?:begins|initial term|continues for|term is|contract term).{0,150}(?:months|years|perpetual)"], acceptable_all=[[r"\b\d+ (?:months|years)\b|expir(?:es|ation).{0,40}\d{4}"]])
 refine("automatic-renewal", acceptable_all=[[r"(?:no|not|does not|without) automatic(?:ally)? renew|does not renew automatically|renew.{0,180}(?:either party|each party).{0,120}(?:30|60).{0,20}(?:days|day)"]], unacceptable_any=[r"non.?cancel(?:able|lable)|no.{0,40}(?:cancel|opt.out|terminat)|(?:90|120|180).{0,12}days.{0,30}notice"])
-refine("termination-convenience", acceptable_all=[[r"(?:either|each) party"], [r"30.{0,12}days?.{0,30}notice|30.day.{0,20}notice"]])
 refine("termination-breach", presence=[r"terminat.{0,80}material breach|termination for breach"], acceptable_all=[[r"material breach"], [r"30.{0,45}cur|cur.{0,45}30"]])
-refine("liability-cap", presence=[r"^(?!.*(?:indemn|cap does not apply|exception)).*liability.{0,400}(?:cap|limit|exceed)"], acceptable_all=[[r"(?:capped|not exceed|limited to).{0,100}(?:the )?fees (?:paid|payable)"], [r"(?:preceding|prior|previous|last) 12 months|12 months before"]])
+refine("liability-cap", presence=['^(?!.*(?:cap (?:does|shall|will) not apply|(?:cap|limitation)s? (?:does|do|shall|will) not (?:apply|limit|exclude|cover|extend)|exceptions? to (?:the|this|any) (?:liability )?(?:cap|limitation)|excluded from (?:the |this )?(?:foregoing )?(?:liability )?cap|subject to (?:the |this |any )?(?:applicable )?(?:liability cap|cap on liability|limitations? (?:of|on) liability))).*liabilit\\w*.{0,400}(?:\\bcap\\b|capped|limit|exceed)', '(?:in no event|under no circumstances|neither party|not)\\b.{0,160}\\bliable\\b.{0,250}(?:indirect|incidental|consequential|special|punitive|exemplary|lost profits)', '(?:maximum|aggregate|total|cumulative|entire) (?:\\w+ ){0,2}liability|(?<!subject to (?:the |any )?)limitations? (?:of|on) liability|liability (?:shall be |is |will be )?limited|exclusive liability', 'liable.{0,200}(?:shall|will|may) not (?:in the aggregate )?exceed'], acceptable_all=[[r"(?:capped|not exceed|limited to).{0,100}(?:the )?fees (?:paid|payable)"], [r"(?:preceding|prior|previous|last) 12 months|12 months before"]])
 refine("ip-ownership", acceptable_all=[[r"each party retains"], [r"pre.existing"]], unacceptable_any=[r"assigns?.{0,30}all.{0,80}(?:IP|intellectual property)|assigns?.{0,120}including.{0,50}pre.existing"])
 refine("payment-terms", presence=[r"invoices?|payment terms|(?:price|pricing|prices).{0,50}(?:change|increase|any time)"], acceptable_all=[[r"(?:due|payable|paid|within).{0,15}30.{0,10}days|30.day payment"]], unacceptable_any=[r"(?:price|prices|pricing).{0,120}(?:unilateral|without.{0,20}(?:notice|consent)|at any time)"])
 refine("unilateral-amendment", acceptable_all=[[r"(?:both parties|mutual|each party).{0,50}(?:written|writing)|written.{0,40}(?:both parties|mutual|each party)"]], unacceptable_any=[r"unilateral|without.{0,40}consent"])
@@ -45,8 +44,13 @@ refine("audit-rights", acceptable_all=[[r"(?:either|each) party"], [r"annually|o
 refine("governing-law", presence=[r"govern.{0,40}law|laws? of|law governs"])
 refine("assignment", acceptable_all=[[r"(?:other party|mutual).{0,30}(?:prior )?written consent|written consent.{0,30}other party"]], unacceptable_any=[r"may assign.{0,60}without.{0,30}consent|freely assign"])
 
+# Termination for convenience was withdrawn in policy 1.0.2 after missing the
+# held-out CUAD bar (docs/legal-evaluation.md). The evaluated candidate patterns
+# are in commit 0a84f74. The shipped policy no longer offers the rule.
+rules = [r for r in rules if r["id"] != "termination-convenience"]
+
 root = Path(__file__).resolve().parents[1] / "playbooks"
-base = dict(schema_version=1, name="Commercial contracts", version="1.0.1", description="Illustrative buyer-side commercial positions. Rule matches are narrow screening results, not legal advice. Tailor required rules and jurisdiction before use.", rules=rules)
+base = dict(schema_version=1, name="Commercial contracts", version="1.0.2", description="Illustrative buyer-side commercial positions. Rule matches are narrow screening results, not legal advice. Tailor required rules and jurisdiction before use.", rules=rules)
 (root / "commercial.yaml").write_text(yaml.safe_dump(base, sort_keys=False))
 base = {**base, "name": "Mutual NDA", "version": "1.0.0", "description": "Mutual NDA screening; excludes SaaS-specific obligations. Requires attorney review.", "rules": [r for r in rules if r["id"] in {"confidentiality-mutual", "confidentiality-exclusions", "permitted-disclosures", "term-expiration", "governing-law", "assignment"}]}
 (root / "nda.yaml").write_text(yaml.safe_dump(base, sort_keys=False))

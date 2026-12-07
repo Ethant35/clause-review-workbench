@@ -1,0 +1,60 @@
+{
+  "author": "Ethan",
+  "date": "2026-12-07",
+  "split_file": "evaluation/cuad-split-v1.json",
+  "split_commit": "71c3b47",
+  "frozen_candidate_commit": "0a84f74",
+  "held_out_run_commit": "4a09261",
+  "bar": {
+    "method": "Frozen evaluate_cuad.py 'located' definition, all labels in the category, no exclusions (CUAD cap labels include claim-time limits; they stay in the denominator).",
+    "applies_to": [
+      "liability-cap",
+      "termination-convenience"
+    ],
+    "keep_supported_if_all": [
+      "held-out located / labeled-present >= 0.80",
+      "Wilson 95% lower bound of that rate >= 0.70",
+      "held-out located / labeled-absent <= 0.30"
+    ],
+    "otherwise": "Withdraw the rule from supported analysis in the shipped policies, UI and docs. Do not re-tune on held-out results.",
+    "fixed_before_tuning": true
+  },
+  "held_out": {
+    "liability-cap": {
+      "located": 115,
+      "labeled_present": 121,
+      "rate": 0.95,
+      "wilson_lb": 0.896,
+      "absent_located": 25,
+      "labeled_absent": 92,
+      "decision": "SUPPORTED"
+    },
+    "termination-convenience": {
+      "located": 60,
+      "labeled_present": 78,
+      "rate": 0.769,
+      "wilson_lb": 0.664,
+      "absent_located": 38,
+      "labeled_absent": 135,
+      "decision": "WITHDRAWN"
+    }
+  },
+  "post_freeze_changes": [
+    "exclusion-only flag bug fix",
+    "cap-scope phrases excluded (synthetic corpus regression)",
+    "convenience matcher removed on withdrawal"
+  ],
+  "post_freeze_held_out_cap_changes": 0,
+  "files": {
+    "development_baseline": "cuad-development-baseline.json",
+    "development_final": "cuad-development-final.json",
+    "held_out_frozen": "cuad-held-out.json",
+    "held_out_shipped": "cuad-held-out-shipped.json",
+    "test_exposed": "cuad-test-exposed.json"
+  },
+  "limits": [
+    "Clause-detection diagnostic, not legal accuracy",
+    "CUAD cap labels include damages exclusions and claim-time limits",
+    "No independent lawyer review"
+  ]
+}

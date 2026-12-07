@@ -25,7 +25,7 @@ from .relations import InteractionLimit
 from .engine import analyze
 from .reports import export
 from .ai import assist, AIError
-from .safety import EXTRACTION_REVISION, REVIEW_REVISION, review_view, visual_check_current
+from .safety import EXTRACTION_REVISION, REVIEW_REVISION, WITHDRAWN_RULES, review_view, visual_check_current
 from .usability_intake import router as usability_intake_router
 from .playbook_settings import router as playbook_settings_router
 from .recovery import exclusive_store
@@ -189,7 +189,8 @@ def update_ai(id, fields, issues=None):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "ai_configured": bool(os.environ.get("OPENROUTER_API_KEY")), "retention_days": store.RETENTION_DAYS, "max_upload_bytes": MAX_UPLOAD, "extraction_revision": EXTRACTION_REVISION, "review_revision": REVIEW_REVISION}
+    return {"status": "ok", "ai_configured": bool(os.environ.get("OPENROUTER_API_KEY")), "retention_days": store.RETENTION_DAYS, "max_upload_bytes": MAX_UPLOAD, "extraction_revision": EXTRACTION_REVISION, "review_revision": REVIEW_REVISION,
+            "withdrawn_rules": [{"id": k, **v} for k, v in WITHDRAWN_RULES.items()]}
 
 @app.get("/api/documents")
 def documents(limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0)):

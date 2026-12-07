@@ -159,3 +159,68 @@ Reproduce the packet locally with `scripts/prepare_legal_review.py` and the pinn
 archive. No qualified human reviewer was available/engaged in this session; all
 independent legal interpretation, client materiality and enforceability acceptance
 remain PENDING. No confidential documents or paid review calls were used.
+
+
+## Policy 1.0.2: development/held-out rule coverage (December 2026)
+
+Author: Ethan.
+
+The CUAD test split was exposed in 1.5.0 and 1.5.1, so it could not judge new
+patterns. Before any tuning, `evaluation/cuad-split-v1.json` (commit 71c3b47) fixed a
+new split of the other CUADv1 contracts. It excludes all 102 test contracts and the
+four legal-packet reserve contracts, then divides the remaining 404 by a hash rule
+into 191 development and 213 held-out contracts. The same commit fixed the support
+bar for `liability-cap` and `termination-convenience`, using the frozen "located"
+definition, all labels and no exclusions:
+
+- located / labeled present ≥ 0.80, and its Wilson 95% lower bound ≥ 0.70;
+- located / labeled absent ≤ 0.30;
+- otherwise withdraw the rule from supported analysis, with no re-tuning.
+
+Patterns were tuned only on development misses and false hits. Commit 0a84f74
+froze them. The held-out split then ran once (commit 4a09261).
+
+| Category | Development before → after | Held-out located (Wilson LB) | Held-out labeled absent, located | Decision |
+| --- | ---: | ---: | ---: | --- |
+| Cap On Liability | 59/107 → 98/107 | 115/121 = 95.0% (0.896) | 25/92 = 27% | Supported |
+| Termination For Convenience | 51/72 → 56/72 | 60/78 = 76.9% (0.664) | 38/135 = 28% | **Withdrawn** |
+
+Two development contracts exceed the processing limit. Counting them as misses, the
+development cap result is 98/109. The held-out split had no failures.
+
+**What changed for caps.** The old pattern skipped any block that mentioned
+"indemn" or "exception", which dropped many real caps with carve-outs. Policy 1.0.2
+also locates "total/maximum liability" wording, longer cap sentences, "shall not
+exceed" after "liable", and exclusions of indirect or consequential damages. CUAD
+labels such exclusions as caps. The app locates an exclusion but does not treat it
+as a monetary cap. If only an exclusion is found, the finding says that no monetary
+cap was located. Sentences that only refer to the cap ("subject to the liability
+cap") or state its scope are not caps.
+
+**Why convenience termination was withdrawn.** Most remaining misses are list
+structures split across extracted lines, rights stated as consequences of expiry,
+or conditional grants. Pattern changes cannot fix those honestly. Several
+"false hits" are real no-cause rights that CUAD left unlabeled; one identical
+sentence is labeled in one contract and unlabeled in another. The bar is still the
+bar. Policy 1.0.2 removes the rule. The engine returns `WITHDRAWN` for any saved
+policy that still lists it, with no finding, no compliance result and no
+termination-cost interaction. Commercial reviews, all exports and the checks table
+say the category is not checked. Users must review termination rights manually.
+
+**Post-freeze fixes, disclosed.** After the held-out run, three changes were made
+without CUAD input. (1) A bug fix: a cap block plus a separate exclusion block was
+wrongly reported as "exclusion only". (2) Two scope phrases were excluded from cap
+presence ("cap does not exclude…", "subject to the liability cap") because the
+synthetic regression corpus showed them miscounted. (3) The convenience matcher was
+removed when the rule was withdrawn. Rerunning held-out with the shipped engine
+changed no per-contract cap result (`cuad-held-out-shipped.json`).
+
+**Exposed test split, for reference only:** caps 43/44 and anti-assignment 62/72
+located; convenience withdrawn. These are not held-out results.
+
+**Limits.** "Located" means the rule returned a non-absence result. It does not
+prove the app read the provision correctly. Matched blocks overlapped a labeled
+span in 105 of 115 held-out located cap contracts. The cap rule's fee-and-12-month
+condition is a configured policy check; CUAD does not validate it. The held-out
+split is held out from this project, not from model training data. No independent
+lawyer has reviewed these results. Files: `evidence/rule-coverage/`.

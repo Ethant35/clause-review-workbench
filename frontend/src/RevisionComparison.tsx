@@ -16,7 +16,7 @@ async function read<T>(path: string, signal: AbortSignal): Promise<T> {
 
 const labels: Record<string, string> = { ADDED: 'New finding', NO_LONGER_FLAGGED: 'No longer flagged', CHANGED: 'Changed finding or check', UNCHANGED: 'Same findings and check', NOT_COMPARABLE: 'Policy or checks differ' };
 function outcomeLabel(outcome?: string) {
-  return ({ COMPLIANT: 'Configured conditions matched', NEEDS_REVIEW: 'Interpretation unresolved', ISSUE: 'Finding returned', NOT_APPLICABLE: 'No check applied' } as Record<string, string>)[outcome ?? ''] ?? 'No check';
+  return ({ COMPLIANT: 'Configured conditions matched', NEEDS_REVIEW: 'Interpretation unresolved', ISSUE: 'Finding returned', NOT_APPLICABLE: 'No check applied', WITHDRAWN: 'Withdrawn: not checked' } as Record<string, string>)[outcome ?? ''] ?? 'No check';
 }
 
 export function RevisionComparison({ reviewId, documentId, previousDocumentId, documents, onOpenFinding }: { reviewId: string; documentId: string; previousDocumentId?: string; documents: Doc[]; onOpenFinding: (id: string) => void }) {

@@ -1,6 +1,6 @@
 schema_version: 1
 name: Commercial contracts
-version: 1.0.1
+version: 1.0.2
 description: Illustrative buyer-side commercial positions. Rule matches are narrow
   screening results, not legal advice. Tailor required rules and jurisdiction before
   use.
@@ -116,29 +116,6 @@ rules:
       party|each party).{0,120}(?:30|60).{0,20}(?:days|day)
   unacceptable_any:
   - non.?cancel(?:able|lable)|no.{0,40}(?:cancel|opt.out|terminat)|(?:90|120|180).{0,12}days.{0,30}notice
-- id: termination-convenience
-  category: Termination for convenience
-  description: Assess termination for convenience against the selected commercial
-    position.
-  preferred_position: Either party may terminate for convenience with 30 days notice.
-  acceptable_alternatives:
-  - A specifically negotiated, documented allocation approved by counsel.
-  unacceptable_conditions:
-  - Express language matching the unacceptable patterns below; otherwise uncertainty
-    requires review.
-  severity: medium
-  required: true
-  negotiation_guidance: 'Request a revision that provides: Either party may terminate
-    for convenience with 30 days notice.'
-  fallback_language: null
-  presence:
-  - convenience
-  - (?:may|can|right to)\s+terminate\b.{0,160}(?:without cause|for (?:any|no) reason|at will)
-  acceptable_all:
-  - - (?:either|each) party
-  - - 30.{0,12}days?.{0,30}notice|30.day.{0,20}notice
-  unacceptable_any:
-  - only (?:the )?provider|customer may not|no right
 - id: termination-breach
   category: Termination for breach
   description: Assess termination for breach against the selected commercial position.
@@ -177,7 +154,17 @@ rules:
     on fees paid or payable in the preceding 12 months.'
   fallback_language: null
   presence:
-  - ^(?!.*(?:indemn|cap does not apply|exception)).*liability.{0,400}(?:cap|limit|exceed)
+  - ^(?!.*(?:cap (?:does|shall|will) not apply|(?:cap|limitation)s? (?:does|do|shall|will)
+    not (?:apply|limit|exclude|cover|extend)|exceptions? to (?:the|this|any) (?:liability
+    )?(?:cap|limitation)|excluded from (?:the |this )?(?:foregoing )?(?:liability
+    )?cap|subject to (?:the |this |any )?(?:applicable )?(?:liability cap|cap on liability|limitations?
+    (?:of|on) liability))).*liabilit\w*.{0,400}(?:\bcap\b|capped|limit|exceed)
+  - (?:in no event|under no circumstances|neither party|not)\b.{0,160}\bliable\b.{0,250}(?:indirect|incidental|consequential|special|punitive|exemplary|lost
+    profits)
+  - (?:maximum|aggregate|total|cumulative|entire) (?:\w+ ){0,2}liability|(?<!subject
+    to (?:the |any )?)limitations? (?:of|on) liability|liability (?:shall be |is |will
+    be )?limited|exclusive liability
+  - liable.{0,200}(?:shall|will|may) not (?:in the aggregate )?exceed
   acceptable_all:
   - - (?:capped|not exceed|limited to).{0,100}(?:the )?fees (?:paid|payable)
   - - (?:preceding|prior|previous|last) 12 months|12 months before

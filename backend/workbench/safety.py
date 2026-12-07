@@ -6,7 +6,20 @@ reference, or mixed scope changes its meaning. Such cases require human review.
 import regex
 
 EXTRACTION_REVISION = 6
-REVIEW_REVISION = 6
+REVIEW_REVISION = 7
+# Rules withdrawn from supported analysis. The engine returns a WITHDRAWN check
+# and no findings for them, whatever policy contains them. See
+# docs/legal-evaluation.md for the held-out evidence behind each withdrawal.
+WITHDRAWN_RULES = {
+    "termination-convenience": {
+        "category": "Termination for convenience",
+        "revision": 7,
+        "reason": ("Withdrawn from supported analysis in analysis revision 7. On a held-out CUAD split it "
+                   "located 60 of 78 labeled contracts (77%), below the 80% bar set before tuning. "
+                   "The app does not check this category. Review termination rights manually."),
+    },
+}
+UNSUPPORTED_NOTICE = ("Not checked: " + "; ".join(f"{v['category']} ({v['reason']})" for v in WITHDRAWN_RULES.values()))
 LEGACY_WARNING = "Historical review: not verified by current extraction or analysis checks. Use the retained original to create a new review; existing results and decisions are preserved."
 
 
@@ -25,11 +38,6 @@ def assignment_prohibition(text):
 
 def context_reason(rule_id, text, *, adverse_match=False):
     """Return a reason to abstain; never infer the opposite legal conclusion."""
-    if rule_id == "termination-convenience" and search(
-        r"\b(?:neither party|no party|may not|shall not|must not|cannot|no right to)\b.{0,80}\bterminat"
-        r"|\bterminat\w*.{0,100}\bonly (?:for|if|upon)\b", text
-    ):
-        return "A negated or conditional termination right does not establish an unrestricted right to terminate."
     obligation_text = text
     if rule_id == "indemnification" and adverse_match and search(r"\bobligations (?:are|shall be) uncapped\b", text):
         # An affirmative uncapped obligation remains an adverse finding when a
@@ -79,7 +87,12 @@ def review_view(review):
     warnings = list(review.get("source_warnings") or [])
     if review.get("source_visual_check", {}).get("status") == "CONFIRMED":
         warnings.append("The reviewer confirmed a visual source comparison. OCR was not performed; this confirmation is not an automated completeness check.")
+    snapshot = review.get("playbook_snapshot", {})
+    # Commercial reviews, and any policy still listing a withdrawn rule, state
+    # plainly which categories the current analysis does not check.
+    unsupported = bool(set(rules) & set(WITHDRAWN_RULES)) or snapshot.get("name") == "Commercial contracts"
     return {**review, "issues": issues, "source_warnings": warnings,
+            "unsupported_notice": UNSUPPORTED_NOTICE if unsupported else None,
             "verification_status": "CURRENT_CHECKS" if current else "HISTORICAL_UNVERIFIED",
             "verification_warning": None if current else (LEGACY_WARNING if review.get("extraction_revision") != EXTRACTION_REVISION else "Historical review: not verified by current recognition and clause-interaction checks. Run a new review to apply current checks; saved results and decisions remain unchanged.")}
 
@@ -92,3 +105,14 @@ def visual_check_current(document):
             check.get("original_sha256") == document.get("sha256") and
             check.get("extraction_revision") == EXTRACTION_REVISION and
             check.get("manifest_sha256") == check.get("confirmed_manifest_sha256"))
+
+
+# A clause that only excludes kinds of damages is liability-limitation language
+# but is not a monetary cap; keep it located without testing it as a cap.
+DAMAGES_EXCLUSION = (r"\bliable\b.{0,250}\b(?:indirect|incidental|consequential|special|punitive|exemplary|lost profits)\b"
+                     r"|\b(?:indirect|incidental|consequential|special|punitive|exemplary)\b.{0,120}\bdamages\b.{0,200}\b(?:excluded|waive)")
+MONETARY_CAP = r"\b(?:exceed\w*|capped|cap|limited to|maximum|aggregate|in no event shall .{0,80}liability)\b"
+
+
+def damages_exclusion_only(text):
+    return search(DAMAGES_EXCLUSION, text) and not search(MONETARY_CAP, text)

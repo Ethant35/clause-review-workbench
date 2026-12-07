@@ -1,0 +1,27 @@
+# Author: Ethan. Commercial policy 1.0.1 rule definitions withdrawn in 1.0.2.
+# Used to check that saved policies still listing them get WITHDRAWN results.
+rules:
+- id: termination-convenience
+  category: Termination for convenience
+  description: Assess termination for convenience against the selected commercial
+    position.
+  preferred_position: Either party may terminate for convenience with 30 days notice.
+  acceptable_alternatives:
+  - A specifically negotiated, documented allocation approved by counsel.
+  unacceptable_conditions:
+  - Express language matching the unacceptable patterns below; otherwise uncertainty
+    requires review.
+  severity: medium
+  required: true
+  negotiation_guidance: 'Request a revision that provides: Either party may terminate
+    for convenience with 30 days notice.'
+  fallback_language: null
+  presence:
+  - convenience
+  - (?:may|can|right to)\s+terminate\b.{0,160}(?:without cause|for (?:any|no) reason|at
+    will)
+  acceptable_all:
+  - - (?:either|each) party
+  - - 30.{0,12}days?.{0,30}notice|30.day.{0,20}notice
+  unacceptable_any:
+  - only (?:the )?provider|customer may not|no right

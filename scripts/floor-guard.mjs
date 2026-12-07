@@ -13,7 +13,8 @@ const base = (() => {
 // `git diff --no-index` exits 1 whenever the two sides differ, which is the normal case for a
 // new file, so that output is kept. Any other failure is null, and null never reads as clean.
 const git = (args, { diffExit = false } = {}) => {
-  try { return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); }
+  // Evidence files can make the diff larger than Node's 1 MB default buffer.
+  try { return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 512 * 1024 * 1024 }); }
   catch (e) { return diffExit && e.status === 1 && typeof e.stdout === 'string' ? e.stdout : null; }
 };
 const bail = (msg) => { console.error('floor-guard: ' + msg); process.exit(2); };
@@ -141,8 +142,24 @@ for (const { file, text } of removed) {
     const newSourceCard = 'expect(page.locator(".finding-detail .source-card").first).to_be_visible()';
     const exactSourceCardReplacement = file === 'tests/usability_frontend.py' && text.trim() === oldSourceCard
       && added.some((line) => line.file === file && line.text.trim() === newSourceCard);
+    // Termination for convenience was withdrawn in policy 1.0.2 after missing the
+    // pre-registered held-out bar (docs/legal-evaluation.md, evidence/rule-coverage).
+    // The sample's convenience finding and cost link are replaced by assertions that
+    // the withdrawn rule yields neither; the cap and amendment checks stay unchanged.
+    const withdrawnSampleOld = [
+      'assert {"unilateral-amendment", "liability-cap", "termination-convenience"} <= by_rule.keys()',
+      'assert any(link["kind"] == "termination-cost" for link in cost["interactions"])',
+      'assert "remaining fees" in " ".join(anchor["text"] for link in cost["interactions"] for anchor in link["evidence"])',
+    ];
+    const withdrawnSampleNew = [
+      'assert {"unilateral-amendment", "liability-cap"} <= by_rule.keys()',
+      'assert "termination-convenience" not in by_rule',
+      'assert not any(link["kind"] == "termination-cost" for issue in issues for link in issue.get("interactions", []))',
+    ];
+    const exactWithdrawnSampleReplacement = file === 'tests/test_sample_workflow.py' && withdrawnSampleOld.includes(text.trim())
+      && withdrawnSampleNew.every((expected) => added.some((line) => line.file === file && line.text.trim() === expected));
     if (!exactStatusReplacement && !exactDecisionLabelReplacement &&
-        !exactNativeUpgradeReplacement && !exactSourceCardReplacement) flag('assertion-removed', file, text);
+        !exactNativeUpgradeReplacement && !exactSourceCardReplacement && !exactWithdrawnSampleReplacement) flag('assertion-removed', file, text);
   }
 }
 
