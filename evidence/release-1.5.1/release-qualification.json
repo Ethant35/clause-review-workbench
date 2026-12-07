@@ -1,0 +1,42 @@
+{
+  "author": "Ethan",
+  "status": "PASS",
+  "version": "1.5.1",
+  "source_commit": "14ee3f66d129fc6577ce16157fcf0aef182918fd",
+  "build": "Fresh clone of codex/release-1-5-1 in /private/tmp; scripts/package.sh; scripts/build_macos.py signed with Developer ID Application (Z2SL92S4B6)",
+  "notarization": {
+    "app_submission": "3699c599-0829-44ac-8a1a-649d302f555e",
+    "app_status": "Accepted",
+    "dmg_submission": "43a810e3-8b78-4a2c-90d5-cf76afcf97d7",
+    "dmg_status": "Accepted",
+    "stapled": [
+      "app",
+      "dmg"
+    ]
+  },
+  "dmg_sha256": "ff0a83138a2c14b95152c4c931b1e4f19d9596380da027c735a50faedc1ef676",
+  "qualification": {
+    "clean_acceptance": "PASS at 14ee3f6: floor guard vs v1.4.0; 181 Python tests + 10 subtests (6 dependency warnings); e2e, adversarial, interactions, frontend readiness/state/zoom; upgrades from v1.0.0, v1.0.1, v1.1.0; 15 s load",
+    "extra_suites": "PASS: revision_e2e, review_context_e2e, usability_frontend",
+    "native_bundle": "PASS: tests/bundled_macos.py (6 checks) on the signed app",
+    "native_upgrade": "PASS: tests/native_upgrade.py --baseline v1.5.0",
+    "public_installed": [
+      "Unauthenticated download; sizes, GitHub digests and SHA256SUMS match the staged bytes",
+      "Quarantined DMG passes stapler and Gatekeeper; copied quarantined app passes codesign --strict, stapler and spctl (Notarized Developer ID)",
+      "LaunchServices runs the app through AppTranslocation with isolated data; tests/downloaded_journey.py first-task and returning journey PASS",
+      "Fresh install lists Commercial 1.0.1 and NDA 1.0.0; SIGTERM to the launcher stops the server and closes the port"
+    ]
+  },
+  "not_run": [
+    "Optional AI provider tests (off by instruction; no paid calls)",
+    "GitHub Actions"
+  ],
+  "notes": [
+    "The 1.5.1 source tarball excludes evidence/ by package.sh design; 1.5.0's included it. Evidence remains in the repository.",
+    "A first public-install launch failed because the test harness pre-created a non-private data folder; relaunch with app-created folders passed. Not an app change."
+  ],
+  "limits": [
+    "Automated developer journeys; no unfamiliar-user or VoiceOver claim",
+    "No independent legal-quality acceptance; see docs/legal-evaluation.md"
+  ]
+}

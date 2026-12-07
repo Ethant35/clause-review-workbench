@@ -1,0 +1,49 @@
+{
+  "author": "Ethan",
+  "status": "PASS",
+  "release": "https://github.com/Ethant35/clause-review-workbench/releases/tag/v1.5.1",
+  "tag_commit": "14ee3f66d129fc6577ce16157fcf0aef182918fd",
+  "assets": [
+    {
+      "name": "Clause-Review-Workbench-1.5.1-arm64.dmg",
+      "url": "https://github.com/Ethant35/clause-review-workbench/releases/download/v1.5.1/Clause-Review-Workbench-1.5.1-arm64.dmg",
+      "sha256": "ff0a83138a2c14b95152c4c931b1e4f19d9596380da027c735a50faedc1ef676",
+      "github_digest": "sha256:ff0a83138a2c14b95152c4c931b1e4f19d9596380da027c735a50faedc1ef676",
+      "size": 69198070,
+      "authenticated": false
+    },
+    {
+      "name": "clause-review-workbench-1.5.1.tar.gz",
+      "url": "https://github.com/Ethant35/clause-review-workbench/releases/download/v1.5.1/clause-review-workbench-1.5.1.tar.gz",
+      "sha256": "4a183336346c485f5e8e6ba599b45e27604800bf6324e38966df301be22adef1",
+      "github_digest": "sha256:4a183336346c485f5e8e6ba599b45e27604800bf6324e38966df301be22adef1",
+      "size": 1631579,
+      "authenticated": false
+    },
+    {
+      "name": "mupdf-1.28.2-source.tar.gz",
+      "url": "https://github.com/Ethant35/clause-review-workbench/releases/download/v1.5.1/mupdf-1.28.2-source.tar.gz",
+      "sha256": "44075a84e329db55b9bef5f342a70fd26d69e48ad1d33cb89d9664581c641156",
+      "github_digest": "sha256:44075a84e329db55b9bef5f342a70fd26d69e48ad1d33cb89d9664581c641156",
+      "size": 68898646,
+      "authenticated": false
+    },
+    {
+      "name": "pymupdf-1.28.2.tar.gz",
+      "url": "https://github.com/Ethant35/clause-review-workbench/releases/download/v1.5.1/pymupdf-1.28.2.tar.gz",
+      "sha256": "5e0be7908a715aa20333caddd73f1d6f01e4cd0c26e869fa2dd0b7f344da2249",
+      "github_digest": "sha256:5e0be7908a715aa20333caddd73f1d6f01e4cd0c26e869fa2dd0b7f344da2249",
+      "size": 87903557,
+      "authenticated": false
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "url": "https://github.com/Ethant35/clause-review-workbench/releases/download/v1.5.1/SHA256SUMS.txt",
+      "sha256": "7bc02b4fc3df21572fcba3b50ea05c574c1adf477fc1605e5e5ec25110afeef9",
+      "github_digest": "sha256:7bc02b4fc3df21572fcba3b50ea05c574c1adf477fc1605e5e5ec25110afeef9",
+      "size": 390,
+      "authenticated": false
+    }
+  ],
+  "checksums_verified": true
+}
