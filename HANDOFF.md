@@ -11,10 +11,19 @@ separately notarized and stapled. Clean-clone acceptance, native bundle checks, 
 v1.5.0 native upgrade, public download hashes and a quarantined-install browser
 journey passed. Details: evidence/release-1.5.1/release-qualification.json.
 
+## Merged since v1.5.1 (unreleased)
+
+Commercial policy 1.0.2, analysis revision 7 (PR "Rule coverage"). Liability-cap
+detection passed a held-out CUAD bar fixed before tuning (115/121 located). Termination
+for convenience failed it (60/78) and is withdrawn: not in the shipped policy, WITHDRAWN
+for saved policies, and stated as "Not checked" in the UI and exports. Evidence:
+evidence/rule-coverage/, docs/legal-evaluation.md. Not yet in a packaged release.
+
 ## Limits that still apply
 
 - Review aid only, not legal advice. No independent lawyer has validated the
   app's judgments. The legal-review packet is prepared, not executed.
+- Termination for convenience is not checked. Review it manually.
 - CUAD counts are clause-detection diagnostics, not legal accuracy. The CUAD test
   split is exposed development data; see docs/legal-evaluation.md.
 - DOCX files with tracked changes are rejected. Users must resolve them first.
@@ -22,11 +31,7 @@ journey passed. Details: evidence/release-1.5.1/release-qualification.json.
 
 ## In progress
 
-1. Weak rules (branch codex/rule-coverage): liability-cap and termination for
-   convenience. Tune on a pre-registered CUAD development split, then decide on a
-   fresh held-out split (evaluation/cuad-split-v1.json). Withdraw a rule that
-   misses the bar.
-2. Tracked-change DOCX intake: read insertions and deletions, show them distinctly,
+1. Tracked-change DOCX intake (branch codex/tracked-changes-docx): read insertions and deletions, show them distinctly,
    analyze proposed or original text with exact citations.
 
 ## Next, not started
