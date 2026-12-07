@@ -6,6 +6,7 @@ the upstream data.zip, verified before parsing. See docs/legal-evaluation.md.
 import argparse
 from collections import Counter
 import hashlib
+import regex
 import json
 from pathlib import Path
 import sys
@@ -14,7 +15,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import yaml
-from backend.workbench.engine import analyze
+from backend.workbench.engine import analyze, normalized
 from backend.workbench.models import Playbook
 from backend.workbench.parsing import extract, ParseError
 from backend.workbench.relations import InteractionLimit
@@ -35,11 +36,27 @@ def overlap_size(interval, spans):
     return size
 
 
-def evaluate(path):
+SPLIT_FILE = ROOT / "evaluation/cuad-split-v1.json"
+SPLIT_NOTES = {
+    "test": "All 102 contracts in upstream test.json; exposed development diagnostic after targeted repairs, not held-out performance",
+    "development": "CUADv1 development half from evaluation/cuad-split-v1.json; used for tuning, not held-out performance",
+    "held_out": "CUADv1 held-out half from evaluation/cuad-split-v1.json; run once after patterns were frozen",
+}
+
+
+def load_split(archive, split):
+    if split == "test":
+        return json.loads(archive.read("test.json"))["data"]
+    titles = json.loads(SPLIT_FILE.read_text())[split]
+    by_title = {e["title"]: e for e in json.loads(archive.read("CUADv1.json"))["data"]}
+    return [by_title[t] for t in titles]
+
+
+def evaluate(path, split="test"):
     if hashlib.sha256(path.read_bytes()).hexdigest() != ARCHIVE_SHA256:
         raise ValueError("CUAD archive hash differs from the documented upstream version")
     with ZipFile(path) as archive:
-        data = json.loads(archive.read("test.json"))["data"]
+        data = load_split(archive, split)
     playbook_bytes = (ROOT / "playbooks/commercial.yaml").read_bytes()
     playbook = Playbook.model_validate(yaml.safe_load(playbook_bytes))
     records, failures = [], []
@@ -86,8 +103,14 @@ def evaluate(path):
             counts[category][confusion] += 1
             counts[category]["gold_spans"] += len(gold)
             counts[category]["gold_spans_half_covered_by_finding_evidence"] += sum(value >= 0.5 for value in coverage)
+            # Secondary diagnostic: did any block the rule matched overlap a label?
+            rule = next(r for r in playbook.rules if r.id == rule_id)
+            matched = [spans[b["id"]] for b in document["blocks"] if any(regex.search(p, normalized(b["text"]), regex.I | regex.S) for p in rule.presence)]
+            at_label = located and any(overlap_size((a["answer_start"], a["answer_start"] + len(a["text"])), matched) for a in gold)
+            counts[category]["located_at_label"] += at_label
             records.append({"contract": entry["title"], "category": category, "rule_id": rule_id,
                             "gold_present": bool(gold), "located_by_rule": located, "label_alignment": confusion,
+                            "matched_block_overlaps_label": at_label,
                             "check_outcome": by_rule[rule_id]["outcome"],
                             "absence_finding": any(i["absence"] for i in related),
                             "gold_spans": [{"start": a["answer_start"], "end": a["answer_start"] + len(a["text"]),
@@ -95,7 +118,7 @@ def evaluate(path):
     return {"author": "Ethan", "dataset_author": "The Atticus Project; Hendrycks, Burns, Chen and Ball",
             "source": "https://github.com/The-Atticus-Project/cuad/blob/main/data.zip",
             "license": "CC BY 4.0", "archive_sha256": ARCHIVE_SHA256,
-            "split": "All 102 contracts in upstream test.json; exposed development diagnostic after targeted repairs, not held-out performance",
+            "split": SPLIT_NOTES[split],
             "contracts_total": len(data), "contracts_completed": len(data) - len(failures),
             "failures": failures, "category_counts": {k: dict(v) for k, v in counts.items()},
             "playbook_sha256": hashlib.sha256(playbook_bytes).hexdigest(),
@@ -114,8 +137,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--split", choices=sorted(SPLIT_NOTES), default="test")
     args = parser.parse_args()
-    result = evaluate(args.archive)
+    result = evaluate(args.archive, args.split)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({k: result[k] for k in ("contracts_total", "contracts_completed", "failures", "category_counts")}, indent=2))

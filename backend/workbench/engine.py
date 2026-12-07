@@ -6,7 +6,7 @@ DEADLINE = ContextVar("review_deadline", default=float("inf"))
 import regex
 from .models import Playbook
 from .relations import analyze_relations
-from .safety import context_reason, assignment_prohibition, renewal_supported
+from .safety import context_reason, assignment_prohibition, renewal_supported, convenience_right, damages_exclusion_only
 
 _TERM_NUMBER = r"(?:\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?"
 _AGREEMENT_SCOPE = r"\b(?:this|the)\s+(?:(?:mutual|nondisclosure)\s+)?(?:agreement|contract|nda)\b"
@@ -236,6 +236,16 @@ def analyze(document, playbook: Playbook):
             # Do not mistake a cap for absence when an exception shares its block.
             blocks = [b for b in document["blocks"] if any_match(rule.presence, b["text"]) or
                       matches(r"(?:aggregate|total|overall) liability.{0,160}(?:cap|limit|exceed)", b["text"])]
+        exclusions = []
+        if rule.id == "termination-convenience":
+            # Locate only granted rights that need no cause; a keyword such as
+            # "convenience" in a heading rule or a breach right is not one.
+            blocks = [b for b in blocks if convenience_right(normalized(b["text"]))]
+        if rule.id == "liability-cap":
+            # Damages-type exclusions are located but not tested as a cap.
+            exclusions = [b for b in blocks if b["kind"] != "heading" and damages_exclusion_only(normalized(b["text"]))]
+            if len(exclusions) < len(blocks):
+                blocks = [b for b in blocks if b not in exclusions]
         props = {}
         outcome = "NOT_APPLICABLE"
         if not blocks and rule.required:
@@ -285,7 +295,10 @@ def analyze(document, playbook: Playbook):
                 if cap:
                     period = regex.search(r"(?:preceding|prior|previous|last)\s+(\d+)\s+months|(?P<before>\d+)\s+months before", normalized(cap["text"]), regex.I)
                     props["period_months"] = int(period[1] or period["before"]) if period else None
-            if contextual:
+            if rule.id == "liability-cap" and exclusions and len(exclusions) == len(blocks):
+                outcome = "NEEDS_REVIEW"
+                issues.append(make_issue(rule, exclusions[0], "Only an exclusion of certain damage types was located; no monetary liability cap was located. Check the complete agreement, including defined terms and schedules.", "NEEDS_REVIEW"))
+            elif contextual:
                 block, reason = contextual
                 outcome = "NEEDS_REVIEW"
                 issues.append(make_issue(rule, block, reason + " The lexical match does not establish compliance or an affirmative adverse term.", "NEEDS_REVIEW"))
