@@ -17,7 +17,9 @@ Independent qualified legal acceptance remains pending. Known benchmark coverage
 gaps remain; no general legal-accuracy, OCR or complete accessibility claim.
 
 Software qualification and exact download hashes are recorded in evidence/release-1.5.1.
-This section is a source description until public installed acceptance is recorded.
+Released December 6, 2026: https://github.com/Ethant35/clause-review-workbench/releases/tag/v1.5.1
+(tag 14ee3f6). The signed, notarized and stapled DMG passed public-download and
+quarantined-install checks; see evidence/release-1.5.1/release-qualification.json.
 
 ---
 
