@@ -1,3 +1,23 @@
+# Unreleased — rule coverage (Commercial contracts 1.0.2)
+
+Author: Ethan. December 2026. Analysis revision 7; extraction remains 6.
+
+- Liability cap: detection now covers caps with indemnity or other carve-outs, longer
+  cap sentences, "total/maximum liability" wording and damages-type exclusions. An
+  exclusion alone is reported as "no monetary cap located", not as a cap. On a
+  held-out CUAD split it located 115/121 labeled contracts (95%).
+- Termination for convenience: **withdrawn from supported analysis.** After tuning on
+  a separate development split, it located 60/78 held-out labeled contracts (77%),
+  below the 80% bar fixed beforehand. The shipped policy no longer has the rule. Saved
+  policies that list it get a `WITHDRAWN` check with no findings or cost links. The UI
+  and every export say the category is not checked.
+- Older reviews are marked historical and keep their results and decisions.
+
+Method and limits: docs/legal-evaluation.md and evidence/rule-coverage/.
+These are clause-detection counts, not legal accuracy. No independent lawyer review.
+
+---
+
 # 1.5.1 — bounded review-assistance release
 
 Author: Ethan. October 29, 2026.

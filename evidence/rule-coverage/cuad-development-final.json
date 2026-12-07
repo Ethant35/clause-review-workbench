@@ -41,8 +41,8 @@
     "Cap On Liability": {
       "TP": 98,
       "gold_spans": 268,
-      "gold_spans_half_covered_by_finding_evidence": 80,
-      "located_at_label": 91,
+      "gold_spans_half_covered_by_finding_evidence": 74,
+      "located_at_label": 90,
       "FP": 18,
       "TN": 64,
       "FN": 9
@@ -57,19 +57,13 @@
       "FN": 7
     },
     "Termination For Convenience": {
-      "TP": 56,
-      "gold_spans": 96,
-      "gold_spans_half_covered_by_finding_evidence": 62,
-      "located_at_label": 55,
-      "FP": 32,
-      "TN": 85,
-      "FN": 16
+      "withdrawn": 189
     }
   },
-  "playbook_sha256": "18154a7e9e21aea7703845c382315cc971573e24064b05123e37fc3aaad233f4",
+  "playbook_sha256": "ecc657066c08882cade4f89808ab636e10d78724ccd009ef051bd296c516faed",
   "extraction_revision": 6,
-  "review_revision": 6,
-  "engine_sha256": "98bc247ee17fa94c23a6b750656a759fe8a8539740d5bcb54ae03772c4d41a24",
+  "review_revision": 7,
+  "engine_sha256": "8f1ee2c198a96b46b3033c41b2d58fbbc410b3967b2e358f2de6fa12efe2ef88",
   "limits": [
     "External labels are independent of this app; this diagnostic and category mapping are implementation-authored.",
     "Category scope differs: CUAD caps include time limits; anti-assignment asks consent/notice, while the app checks broader assignment wording.",
@@ -139,24 +133,6 @@
       ]
     },
     {
-      "contract": "ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 18650,
-          "end": 18775,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -197,24 +173,6 @@
       "check_outcome": "NEEDS_REVIEW",
       "absence_finding": false,
       "gold_spans": []
-    },
-    {
-      "contract": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 1752,
-          "end": 1843,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
     },
     {
       "contract": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT",
@@ -270,18 +228,6 @@
       ]
     },
     {
-      "contract": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -328,18 +274,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
     },
     {
       "contract": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
@@ -406,24 +340,6 @@
       ]
     },
     {
-      "contract": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 14939,
-          "end": 15055,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -482,34 +398,6 @@
       ]
     },
     {
-      "contract": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 53385,
-          "end": 53506,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 53263,
-          "end": 53384,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 52960,
-          "end": 53262,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "ATENTOSA_07_06_2020-EX-99.1-JOINT FILING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -537,18 +425,6 @@
       "contract": "ATENTOSA_07_06_2020-EX-99.1-JOINT FILING AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "ATENTOSA_07_06_2020-EX-99.1-JOINT FILING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -597,18 +473,6 @@
       "matched_block_overlaps_label": false,
       "check_outcome": "NEEDS_REVIEW",
       "absence_finding": false,
-      "gold_spans": []
-    },
-    {
-      "contract": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
       "gold_spans": []
     },
     {
@@ -666,29 +530,6 @@
       ]
     },
     {
-      "contract": "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_Sponsorship Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 25735,
-          "end": 25816,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 25846,
-          "end": 25974,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "Antares Pharma, Inc. - Manufacturing Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -713,7 +554,7 @@
       "gold_present": true,
       "located_by_rule": true,
       "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
+      "matched_block_overlaps_label": false,
       "check_outcome": "NEEDS_REVIEW",
       "absence_finding": false,
       "gold_spans": [
@@ -746,18 +587,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "Antares Pharma, Inc. - Manufacturing Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "Apollo Endosurgery - Manufacturing and Supply Agreement",
@@ -819,18 +648,6 @@
       ]
     },
     {
-      "contract": "Apollo Endosurgery - Manufacturing and Supply Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "ArcGroupInc_20171211_8-K_EX-10.1_10976103_EX-10.1_Sponsorship Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -858,18 +675,6 @@
       "contract": "ArcGroupInc_20171211_8-K_EX-10.1_10976103_EX-10.1_Sponsorship Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "ArcGroupInc_20171211_8-K_EX-10.1_10976103_EX-10.1_Sponsorship Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -938,24 +743,6 @@
       ]
     },
     {
-      "contract": "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 200708,
-          "end": 201098,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "ArtaraTherapeuticsInc_20200110_8-K_EX-10.5_11943350_EX-10.5_License Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -1006,29 +793,6 @@
           "start": 35630,
           "end": 35768,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "ArtaraTherapeuticsInc_20200110_8-K_EX-10.5_11943350_EX-10.5_License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 32627,
-          "end": 32727,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 32761,
-          "end": 32945,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -1107,18 +871,6 @@
       ]
     },
     {
-      "contract": "AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -1183,29 +935,6 @@
       ]
     },
     {
-      "contract": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 72669,
-          "end": 72769,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 72119,
-          "end": 72382,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "BANUESTRAFINANCIALCORP_09_08_2006-EX-10.16-AGENCY AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -1239,18 +968,6 @@
       "contract": "BANUESTRAFINANCIALCORP_09_08_2006-EX-10.16-AGENCY AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "BANUESTRAFINANCIALCORP_09_08_2006-EX-10.16-AGENCY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -1319,18 +1036,6 @@
       ]
     },
     {
-      "contract": "BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -1383,18 +1088,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
@@ -1466,18 +1159,6 @@
       ]
     },
     {
-      "contract": "BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -1521,24 +1202,6 @@
         {
           "start": 105765,
           "end": 106250,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 67047,
-          "end": 67461,
           "finding_evidence_coverage": 0.0
         }
       ]
@@ -1590,18 +1253,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "BORROWMONEYCOM,INC_06_11_2020-EX-10.1-JOINT VENTURE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT",
@@ -1667,18 +1318,6 @@
       ]
     },
     {
-      "contract": "BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement3",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -1706,18 +1345,6 @@
       "contract": "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement3",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "BellringBrandsInc_20190920_S-1_EX-10.12_11817081_EX-10.12_Manufacturing Agreement3",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -1806,18 +1433,6 @@
       ]
     },
     {
-      "contract": "BloomEnergyCorp_20180321_DRSA (on S-1)_EX-10_11240356_EX-10_Maintenance Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -1866,24 +1481,6 @@
       "gold_spans": []
     },
     {
-      "contract": "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 1008,
-          "end": 1097,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "CCAINDUSTRIESINC_04_14_2014-EX-10.1-OUTSOURCING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -1928,29 +1525,6 @@
           "start": 25937,
           "end": 26332,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "CCAINDUSTRIESINC_04_14_2014-EX-10.1-OUTSOURCING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 21354,
-          "end": 21506,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 21507,
-          "end": 21775,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -2099,18 +1673,6 @@
       ]
     },
     {
-      "contract": "CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "CHINARECYCLINGENERGYCORP_11_14_2013-EX-10.6-Cooperation Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -2138,18 +1700,6 @@
       "contract": "CHINARECYCLINGENERGYCORP_11_14_2013-EX-10.6-Cooperation Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "CHINARECYCLINGENERGYCORP_11_14_2013-EX-10.6-Cooperation Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -2203,24 +1753,6 @@
           "start": 11225,
           "end": 11418,
           "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "COOLTECHNOLOGIES,INC_10_25_2017-EX-10.71-Strategic Alliance Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 4199,
-          "end": 4395,
-          "finding_evidence_coverage": 0.0
         }
       ]
     },
@@ -2279,24 +1811,6 @@
       ]
     },
     {
-      "contract": "CORALGOLDRESOURCES,LTD_05_28_2020-EX-4.1-CONSULTING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 4039,
-          "end": 4399,
-          "finding_evidence_coverage": 0.5472222222222223
-        }
-      ]
-    },
-    {
       "contract": "CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -2330,18 +1844,6 @@
       "contract": "CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
-      "contract": "CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": true,
       "label_alignment": "FP",
@@ -2405,34 +1907,6 @@
       ]
     },
     {
-      "contract": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 30720,
-          "end": 31031,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 30233,
-          "end": 30618,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 26431,
-          "end": 26682,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -2477,24 +1951,6 @@
           "start": 21519,
           "end": 21908,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 2339,
-          "end": 2437,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -2558,24 +2014,6 @@
         {
           "start": 139857,
           "end": 139951,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "CoherusBiosciencesInc_20200227_10-K_EX-10.29_12021376_EX-10.29_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 119239,
-          "end": 119531,
           "finding_evidence_coverage": 1.0
         }
       ]
@@ -2665,18 +2103,6 @@
       ]
     },
     {
-      "contract": "ConformisInc_20191101_10-Q_EX-10.6_11861402_EX-10.6_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "CybergyHoldingsInc_20140520_10-Q_EX-10.27_8605784_EX-10.27_Affiliate Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -2749,18 +2175,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "CybergyHoldingsInc_20140520_10-Q_EX-10.27_8605784_EX-10.27_Affiliate Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
     },
     {
       "contract": "DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT",
@@ -2847,24 +2261,6 @@
       ]
     },
     {
-      "contract": "DIVERSINETCORP_03_01_2012-EX-4-RESELLER AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "COMPLIANT",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 56425,
-          "end": 56511,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "DOMINIADVISORTRUST_02_18_2005-EX-99.(H)(2)-SPONSORSHIP AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -2911,24 +2307,6 @@
       "check_outcome": "ISSUE",
       "absence_finding": true,
       "gold_spans": []
-    },
-    {
-      "contract": "DOMINIADVISORTRUST_02_18_2005-EX-99.(H)(2)-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 8909,
-          "end": 9163,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
     },
     {
       "contract": "DUOSTECHNOLOGIESGROUP,INC_04_21_2009-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
@@ -2988,18 +2366,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "DUOSTECHNOLOGIESGROUP,INC_04_21_2009-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION SERVICES AGREEMENT",
@@ -3066,24 +2432,6 @@
       ]
     },
     {
-      "contract": "DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION SERVICES AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 33227,
-          "end": 33332,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "DataCallTechnologies_20060918_SB-2A_EX-10.9_944510_EX-10.9_Content License Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -3130,18 +2478,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "DataCallTechnologies_20060918_SB-2A_EX-10.9_944510_EX-10.9_Content License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "DeltathreeInc_19991102_S-1A_EX-10.19_6227850_EX-10.19_Co-Branding Agreement_ Service Agreement",
@@ -3218,18 +2554,6 @@
       ]
     },
     {
-      "contract": "DeltathreeInc_19991102_S-1A_EX-10.19_6227850_EX-10.19_Co-Branding Agreement_ Service Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -3283,29 +2607,6 @@
       ]
     },
     {
-      "contract": "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 57150,
-          "end": 57295,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 56959,
-          "end": 57104,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "ELFBEAUTY,INC_07_02_2020-EX-10.1-COOPERATION AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -3352,18 +2653,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "ELFBEAUTY,INC_07_02_2020-EX-10.1-COOPERATION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT",
@@ -3435,24 +2724,6 @@
       ]
     },
     {
-      "contract": "ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 60578,
-          "end": 60786,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -3512,24 +2783,6 @@
       ]
     },
     {
-      "contract": "ENTERPRISEPRODUCTSPARTNERSLP_07_08_1998-EX-10.3-TRANSPORTATION CONTRACT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 2263,
-          "end": 2506,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -3561,7 +2814,7 @@
         {
           "start": 37976,
           "end": 38257,
-          "finding_evidence_coverage": 1.0
+          "finding_evidence_coverage": 0.0
         },
         {
           "start": 19218,
@@ -3589,24 +2842,6 @@
         {
           "start": 10947,
           "end": 11332,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 1685,
-          "end": 1949,
           "finding_evidence_coverage": 0.0
         }
       ]
@@ -3691,18 +2926,6 @@
       ]
     },
     {
-      "contract": "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -3767,24 +2990,6 @@
       ]
     },
     {
-      "contract": "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 18915,
-          "end": 19014,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "EdietsComInc_20001030_10QSB_EX-10.4_2606646_EX-10.4_Co-Branding Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -3816,7 +3021,7 @@
         {
           "start": 41949,
           "end": 42425,
-          "finding_evidence_coverage": 1.0
+          "finding_evidence_coverage": 0.0
         },
         {
           "start": 36715,
@@ -3852,18 +3057,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "EdietsComInc_20001030_10QSB_EX-10.4_2606646_EX-10.4_Co-Branding Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
@@ -3914,24 +3107,6 @@
       ]
     },
     {
-      "contract": "EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 7296,
-          "end": 7461,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -3965,18 +3140,6 @@
       "contract": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -4040,24 +3203,6 @@
       ]
     },
     {
-      "contract": "FIBROGENINC_10_01_2014-EX-10.11-COLLABORATION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 138247,
-          "end": 138373,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "FOUNDATIONMEDICINE,INC_02_02_2015-EX-10.2-Collaboration Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -4089,7 +3234,7 @@
         {
           "start": 135073,
           "end": 135260,
-          "finding_evidence_coverage": 1.0
+          "finding_evidence_coverage": 0.0
         }
       ]
     },
@@ -4108,34 +3253,6 @@
           "start": 164194,
           "end": 164376,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "FOUNDATIONMEDICINE,INC_02_02_2015-EX-10.2-Collaboration Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 145987,
-          "end": 146183,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 146184,
-          "end": 146629,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 146630,
-          "end": 146847,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -4199,24 +3316,6 @@
       ]
     },
     {
-      "contract": "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 52909,
-          "end": 53085,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "FulucaiProductionsLtd_20131223_10-Q_EX-10.9_8368347_EX-10.9_Content License Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -4256,18 +3355,6 @@
       "matched_block_overlaps_label": false,
       "check_outcome": "NEEDS_REVIEW",
       "absence_finding": false,
-      "gold_spans": []
-    },
-    {
-      "contract": "FulucaiProductionsLtd_20131223_10-Q_EX-10.9_8368347_EX-10.9_Content License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
       "gold_spans": []
     },
     {
@@ -4334,18 +3421,6 @@
       ]
     },
     {
-      "contract": "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "GIGGLESN_HUGS,INC_06_23_2016-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -4392,18 +3467,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "GIGGLESN_HUGS,INC_06_23_2016-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "GOLDRESOURCECORP_12_11_2008-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
@@ -4454,18 +3517,6 @@
       ]
     },
     {
-      "contract": "GOLDRESOURCECORP_12_11_2008-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "GRIDIRONBIONUTRIENTS,INC_02_05_2020-EX-10.3-SUPPLY AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -4509,24 +3560,6 @@
         {
           "start": 3996,
           "end": 4120,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "GRIDIRONBIONUTRIENTS,INC_02_05_2020-EX-10.3-SUPPLY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 2785,
-          "end": 2872,
           "finding_evidence_coverage": 1.0
         }
       ]
@@ -4591,18 +3624,6 @@
       ]
     },
     {
-      "contract": "GSVINC_05_15_1998-EX-10-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "GULFSOUTHMEDICALSUPPLYINC_12_24_1997-EX-4-AFFILIATE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -4636,18 +3657,6 @@
       "contract": "GULFSOUTHMEDICALSUPPLYINC_12_24_1997-EX-4-AFFILIATE AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "GULFSOUTHMEDICALSUPPLYINC_12_24_1997-EX-4-AFFILIATE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -4726,24 +3735,6 @@
       ]
     },
     {
-      "contract": "GarrettMotionInc_20181001_8-K_EX-2.4_11364532_EX-2.4_Intellectual Property Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 37702,
-          "end": 37959,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814_EX1A-6 MAT CTRCT_Distributor Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -4796,18 +3787,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "GentechHoldingsInc_20190808_1-A_EX1A-6 MAT CTRCT_11776814_EX1A-6 MAT CTRCT_Distributor Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
@@ -4867,18 +3846,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement1",
@@ -4950,18 +3917,6 @@
       ]
     },
     {
-      "contract": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement1",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement2",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -4998,18 +3953,6 @@
       "gold_spans": []
     },
     {
-      "contract": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement2",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement3",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5037,18 +3980,6 @@
       "contract": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement3",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement3",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -5106,18 +4037,6 @@
       ]
     },
     {
-      "contract": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.6_11951677_EX-10.6_License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5172,18 +4091,6 @@
       ]
     },
     {
-      "contract": "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "HOLIDAYRVSUPERSTORESINC_04_15_2002-EX-10.13-ENDORSEMENT AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5227,24 +4134,6 @@
         {
           "start": 10557,
           "end": 10708,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "HOLIDAYRVSUPERSTORESINC_04_15_2002-EX-10.13-ENDORSEMENT AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 5116,
-          "end": 5490,
           "finding_evidence_coverage": 0.0
         }
       ]
@@ -5309,18 +4198,6 @@
       ]
     },
     {
-      "contract": "HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE DISTRIBUTOR AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "HealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5380,18 +4257,6 @@
       ]
     },
     {
-      "contract": "HealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "HerImports_20161018_8-KA_EX-10.14_9765707_EX-10.14_Maintenance Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5425,18 +4290,6 @@
       "contract": "HerImports_20161018_8-KA_EX-10.14_9765707_EX-10.14_Maintenance Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "HerImports_20161018_8-KA_EX-10.14_9765707_EX-10.14_Maintenance Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -5515,18 +4368,6 @@
       ]
     },
     {
-      "contract": "IMMUNOMEDICSINC_08_07_2019-EX-10.1-PROMOTION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5586,24 +4427,6 @@
       ]
     },
     {
-      "contract": "INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 35825,
-          "end": 35931,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "INNOVIVA,INC_08_07_2014-EX-10.1-COLLABORATION AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5658,18 +4481,6 @@
       ]
     },
     {
-      "contract": "INNOVIVA,INC_08_07_2014-EX-10.1-COLLABORATION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "INTELLIGENTHIGHWAYSOLUTIONS,INC_01_18_2018-EX-10.1-Strategic Alliance Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5714,24 +4525,6 @@
           "start": 7583,
           "end": 7691,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "INTELLIGENTHIGHWAYSOLUTIONS,INC_01_18_2018-EX-10.1-Strategic Alliance Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 6106,
-          "end": 6197,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -5795,18 +4588,6 @@
       ]
     },
     {
-      "contract": "INTERSECTENT,INC_05_11_2020-EX-10.1-SUPPLY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "IbioInc_20200313_8-K_EX-10.1_12052678_EX-10.1_Development Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -5838,7 +4619,7 @@
         {
           "start": 20958,
           "end": 21257,
-          "finding_evidence_coverage": 1.0
+          "finding_evidence_coverage": 0.0
         }
       ]
     },
@@ -5864,18 +4645,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "IbioInc_20200313_8-K_EX-10.1_12052678_EX-10.1_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
     },
     {
       "contract": "ImineCorp_20180725_S-1_EX-10.5_11275970_EX-10.5_Distributor Agreement",
@@ -5947,24 +4716,6 @@
       ]
     },
     {
-      "contract": "ImineCorp_20180725_S-1_EX-10.5_11275970_EX-10.5_Distributor Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 22828,
-          "end": 23024,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "InnerscopeHearingTechnologiesInc_20181109_8-K_EX-10.6_11419704_EX-10.6_Distributor Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6022,18 +4773,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "InnerscopeHearingTechnologiesInc_20181109_8-K_EX-10.6_11419704_EX-10.6_Distributor Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "IpassInc_20181203_8-K_EX-99.1_11445874_EX-99.1_Reseller Agreement",
@@ -6105,18 +4844,6 @@
       ]
     },
     {
-      "contract": "IpassInc_20181203_8-K_EX-99.1_11445874_EX-99.1_Reseller Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "KIROMICBIOPHARMA,INC_04_08_2020-EX-10.28-JOINT VENTURE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6165,18 +4892,6 @@
       ]
     },
     {
-      "contract": "KIROMICBIOPHARMA,INC_04_08_2020-EX-10.28-JOINT VENTURE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "KNOWLABS,INC_08_15_2005-EX-10-INTELLECTUAL PROPERTY AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6219,18 +4934,6 @@
       "gold_spans": []
     },
     {
-      "contract": "KNOWLABS,INC_08_15_2005-EX-10-INTELLECTUAL PROPERTY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part2",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6258,18 +4961,6 @@
       "contract": "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part2",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part2",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -6332,18 +5023,6 @@
       ]
     },
     {
-      "contract": "LECLANCHE\u0301 S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "LEJUHOLDINGSLTD_03_12_2014-EX-10.34-INTERNET CHANNEL COOPERATION AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6392,18 +5071,6 @@
       ]
     },
     {
-      "contract": "LEJUHOLDINGSLTD_03_12_2014-EX-10.34-INTERNET CHANNEL COOPERATION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "LIGHTBRIDGECORP_11_23_2015-EX-10.26-STRATEGIC ALLIANCE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6448,24 +5115,6 @@
           "start": 16992,
           "end": 17080,
           "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "LIGHTBRIDGECORP_11_23_2015-EX-10.26-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 13132,
-          "end": 13536,
-          "finding_evidence_coverage": 0.0
         }
       ]
     },
@@ -6523,18 +5172,6 @@
       ]
     },
     {
-      "contract": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "LOGANSROADHOUSEINC_03_27_1998-EX-10.17-SPONSORSHIP AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6581,18 +5218,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "LOGANSROADHOUSEINC_03_27_1998-EX-10.17-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR AGREEMENT",
@@ -6656,24 +5281,6 @@
       "check_outcome": "ISSUE",
       "absence_finding": true,
       "gold_spans": []
-    },
-    {
-      "contract": "LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 10488,
-          "end": 10570,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
     },
     {
       "contract": "LeadersonlineInc_20000427_S-1A_EX-10.8_4991089_EX-10.8_Co-Branding Agreement",
@@ -6750,18 +5357,6 @@
       ]
     },
     {
-      "contract": "LeadersonlineInc_20000427_S-1A_EX-10.8_4991089_EX-10.8_Co-Branding Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6793,7 +5388,7 @@
         {
           "start": 32049,
           "end": 32520,
-          "finding_evidence_coverage": 1.0
+          "finding_evidence_coverage": 0.0
         }
       ]
     },
@@ -6829,18 +5424,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
@@ -6897,24 +5480,6 @@
       ]
     },
     {
-      "contract": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 4076,
-          "end": 4262,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -6965,24 +5530,6 @@
           "start": 71332,
           "end": 71796,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 36576,
-          "end": 36821,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -7051,18 +5598,6 @@
       ]
     },
     {
-      "contract": "Loop Industries, Inc. - Marketing Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "MACY_S,INC_05_11_2020-EX-99.4-JOINT FILING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -7090,18 +5625,6 @@
       "contract": "MACY_S,INC_05_11_2020-EX-99.4-JOINT FILING AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "MACY_S,INC_05_11_2020-EX-99.4-JOINT FILING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -7169,18 +5692,6 @@
       ]
     },
     {
-      "contract": "MARSHALLHOLDINGSINTERNATIONAL,INC_04_14_2004-EX-10.15-ENDORSEMENT AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "MERCATAINC_03_09_2000-EX-10.21-SPONSORSHIP AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -7240,18 +5751,6 @@
       ]
     },
     {
-      "contract": "MERCATAINC_03_09_2000-EX-10.21-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "MIDDLEBROOKPHARMACEUTICALS,INC_03_18_2010-EX-10.1-PROMOTION AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -7304,18 +5803,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "MIDDLEBROOKPHARMACEUTICALS,INC_03_18_2010-EX-10.1-PROMOTION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "MJBIOTECH,INC_12_06_2018-EX-99.01-JOINT VENTURE AGREEMENT",
@@ -7372,29 +5859,6 @@
       ]
     },
     {
-      "contract": "MJBIOTECH,INC_12_06_2018-EX-99.01-JOINT VENTURE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 9408,
-          "end": 9570,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 9312,
-          "end": 9406,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "MOVADOGROUPINC_04_30_2003-EX-10.28-ENDORSEMENT AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -7434,18 +5898,6 @@
       "matched_block_overlaps_label": false,
       "check_outcome": "NEEDS_REVIEW",
       "absence_finding": false,
-      "gold_spans": []
-    },
-    {
-      "contract": "MOVADOGROUPINC_04_30_2003-EX-10.28-ENDORSEMENT AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
       "gold_spans": []
     },
     {
@@ -7508,24 +5960,6 @@
         {
           "start": 50003,
           "end": 50039,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION SERVICES AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 40575,
-          "end": 41072,
           "finding_evidence_coverage": 0.0
         }
       ]
@@ -7600,24 +6034,6 @@
       ]
     },
     {
-      "contract": "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 103556,
-          "end": 103801,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "Magenta Therapeutics, Inc. - Master Development and Manufacturing Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -7682,24 +6098,6 @@
       ]
     },
     {
-      "contract": "Magenta Therapeutics, Inc. - Master Development and Manufacturing Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 38361,
-          "end": 38482,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "MorganStanleyDirectLendingFund_20191119_10-12GA_EX-10.5_11898508_EX-10.5_Trademark License Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -7755,24 +6153,6 @@
           "start": 11266,
           "end": 11648,
           "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "MorganStanleyDirectLendingFund_20191119_10-12GA_EX-10.5_11898508_EX-10.5_Trademark License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 5289,
-          "end": 5482,
-          "finding_evidence_coverage": 0.0
         }
       ]
     },
@@ -7851,29 +6231,6 @@
       ]
     },
     {
-      "contract": "NANOPHASETECHNOLOGIESCORP_11_01_2005-EX-99.1-DISTRIBUTOR AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 24771,
-          "end": 24895,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 23663,
-          "end": 24039,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "NATIONALPROCESSINGINC_07_18_1996-EX-10.4-SPONSORSHIP AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -7922,18 +6279,6 @@
       ]
     },
     {
-      "contract": "NATIONALPROCESSINGINC_07_18_1996-EX-10.4-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -7961,18 +6306,6 @@
       "contract": "NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "NELNETINC_04_08_2020-EX-1-JOINT FILING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -8066,18 +6399,6 @@
       ]
     },
     {
-      "contract": "NEOMEDIATECHNOLOGIESINC_12_15_2005-EX-16.1-DISTRIBUTOR AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "NICELTD_06_26_2003-EX-4.5-OUTSOURCING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -8142,29 +6463,6 @@
       ]
     },
     {
-      "contract": "NICELTD_06_26_2003-EX-4.5-OUTSOURCING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 126236,
-          "end": 126660,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 125692,
-          "end": 126180,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "NUVEEN - REMARKETING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -8223,18 +6521,6 @@
       ]
     },
     {
-      "contract": "NUVEEN - REMARKETING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -8281,18 +6567,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "NakedBrandGroupInc_20150731_POS AM (on S-1)_EX-10.75_9196027_EX-10.75_Endorsement Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
     },
     {
       "contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
@@ -8359,18 +6633,6 @@
       ]
     },
     {
-      "contract": "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "NeuroboPharmaceuticalsInc_20190903_S-4_EX-10.36_11802165_EX-10.36_Manufacturing Agreement_ Supply Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -8410,18 +6672,6 @@
       "matched_block_overlaps_label": false,
       "check_outcome": "NEEDS_REVIEW",
       "absence_finding": false,
-      "gold_spans": []
-    },
-    {
-      "contract": "NeuroboPharmaceuticalsInc_20190903_S-4_EX-10.36_11802165_EX-10.36_Manufacturing Agreement_ Supply Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
       "gold_spans": []
     },
     {
@@ -8488,34 +6738,6 @@
         {
           "start": 12441,
           "end": 12756,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "NmfSlfIInc_20200115_10-12GA_EX-10.5_11946987_EX-10.5_Trademark License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 10541,
-          "end": 10595,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 11089,
-          "end": 11163,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 10785,
-          "end": 10881,
           "finding_evidence_coverage": 1.0
         }
       ]
@@ -8605,18 +6827,6 @@
       ]
     },
     {
-      "contract": "OASYSMOBILE,INC_07_05_2001-EX-10.17-OUTSOURCING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "OLDAPIWIND-DOWNLTD_01_08_2016-EX-1.3-AGENCY AGREEMENT2",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -8644,18 +6854,6 @@
       "contract": "OLDAPIWIND-DOWNLTD_01_08_2016-EX-1.3-AGENCY AGREEMENT2",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "OLDAPIWIND-DOWNLTD_01_08_2016-EX-1.3-AGENCY AGREEMENT2",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -8707,29 +6905,6 @@
       ]
     },
     {
-      "contract": "ORBSATCORP_08_17_2007-EX-7.3-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "COMPLIANT",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 3604,
-          "end": 3686,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 14507,
-          "end": 14589,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "OTISWORLDWIDECORP_04_03_2020-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT by and among UNITED TECHNOLOGIES CORPORATION, OTIS WORLDWIDE CORPORATION and CARRIER ~1",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -8766,7 +6941,7 @@
         {
           "start": 44687,
           "end": 45538,
-          "finding_evidence_coverage": 1.0
+          "finding_evidence_coverage": 0.0
         }
       ]
     },
@@ -8792,18 +6967,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "OTISWORLDWIDECORP_04_03_2020-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT by and among UNITED TECHNOLOGIES CORPORATION, OTIS WORLDWIDE CORPORATION and CARRIER ~1",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "PFSFUNDS_06_26_2020-EX-99.H OTH MAT CONT-SERVICES AGREEMENT",
@@ -8865,24 +7028,6 @@
       ]
     },
     {
-      "contract": "PFSFUNDS_06_26_2020-EX-99.H OTH MAT CONT-SERVICES AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 12564,
-          "end": 12704,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "PREMIERBIOMEDICALINC_05_14_2020-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -8916,18 +7061,6 @@
       "contract": "PREMIERBIOMEDICALINC_05_14_2020-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "PREMIERBIOMEDICALINC_05_14_2020-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -9000,29 +7133,6 @@
       ]
     },
     {
-      "contract": "PalmerSquareCapitalBdcInc_20200116_10-12GA_EX-10.6_11949289_EX-10.6_Trademark License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 8365,
-          "end": 8445,
-          "finding_evidence_coverage": 0.0
-        },
-        {
-          "start": 8147,
-          "end": 8181,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -9067,24 +7177,6 @@
           "start": 29037,
           "end": 29224,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 23561,
-          "end": 23713,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -9158,18 +7250,6 @@
       ]
     },
     {
-      "contract": "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "QIWI_06_16_2017-EX-99.(D)(2)-COOPERATION AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -9222,18 +7302,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "QIWI_06_16_2017-EX-99.(D)(2)-COOPERATION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
     },
     {
       "contract": "QuantumGroupIncFl_20090120_8-K_EX-99.2_3672910_EX-99.2_Hosting Agreement",
@@ -9330,24 +7398,6 @@
       ]
     },
     {
-      "contract": "QuantumGroupIncFl_20090120_8-K_EX-99.2_3672910_EX-99.2_Hosting Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 12597,
-          "end": 12843,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "REWALKROBOTICSLTD_07_10_2014-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -9401,29 +7451,6 @@
       ]
     },
     {
-      "contract": "REWALKROBOTICSLTD_07_10_2014-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 6051,
-          "end": 6240,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 5884,
-          "end": 6240,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "RISEEDUCATIONCAYMANLTD_04_17_2020-EX-4.23-SERVICE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -9464,18 +7491,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "RISEEDUCATIONCAYMANLTD_04_17_2020-EX-4.23-SERVICE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
@@ -9526,24 +7541,6 @@
         {
           "start": 105306,
           "end": 105926,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 61320,
-          "end": 61509,
           "finding_evidence_coverage": 0.0
         }
       ]
@@ -9608,34 +7605,6 @@
       ]
     },
     {
-      "contract": "RaeSystemsInc_20001114_10-Q_EX-10.57_2631790_EX-10.57_Co-Branding Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 16686,
-          "end": 16739,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 17066,
-          "end": 17203,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 16765,
-          "end": 16883,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -9690,18 +7659,6 @@
       ]
     },
     {
-      "contract": "RangeResourcesLouisianaInc_20150417_8-K_EX-10.5_9045501_EX-10.5_Transportation Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "RareElementResourcesLtd_20171019_SC 13D_EX-99.4_10897534_EX-99.4_Intellectual Property Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -9753,18 +7710,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "RareElementResourcesLtd_20171019_SC 13D_EX-99.4_10897534_EX-99.4_Intellectual Property Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
@@ -9821,18 +7766,6 @@
       ]
     },
     {
-      "contract": "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "SCOUTCAMINC_05_12_2020-EX-10.22-SERVICES AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -9876,24 +7809,6 @@
         {
           "start": 6090,
           "end": 6317,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "SCOUTCAMINC_05_12_2020-EX-10.22-SERVICES AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 2216,
-          "end": 2376,
           "finding_evidence_coverage": 1.0
         }
       ]
@@ -9950,24 +7865,6 @@
       "check_outcome": "ISSUE",
       "absence_finding": true,
       "gold_spans": []
-    },
-    {
-      "contract": "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 12153,
-          "end": 13456,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
     },
     {
       "contract": "SFGFINANCIALCORP_05_12_2009-EX-10.1-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
@@ -10059,18 +7956,6 @@
       ]
     },
     {
-      "contract": "SFGFINANCIALCORP_05_12_2009-EX-10.1-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -10115,24 +8000,6 @@
           "start": 7605,
           "end": 7713,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 6111,
-          "end": 6202,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -10190,29 +8057,6 @@
       ]
     },
     {
-      "contract": "SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 7843,
-          "end": 7974,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 8715,
-          "end": 8884,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -10259,18 +8103,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "SMITHELECTRICVEHICLESCORP_04_04_2012-EX-10.26-FLEET MAINTENANCE AGREEMENT",
@@ -10362,24 +8194,6 @@
       ]
     },
     {
-      "contract": "SMITHELECTRICVEHICLESCORP_04_04_2012-EX-10.26-FLEET MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 50638,
-          "end": 50798,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "SOLUTIONSVENDINGINTERNATIONAL,INC_03_31_2020-EX1A-1 UNDR AGMT-SERVICES AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -10413,18 +8227,6 @@
       "matched_block_overlaps_label": false,
       "check_outcome": "NEEDS_REVIEW",
       "absence_finding": false,
-      "gold_spans": []
-    },
-    {
-      "contract": "SOLUTIONSVENDINGINTERNATIONAL,INC_03_31_2020-EX1A-1 UNDR AGMT-SERVICES AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
       "gold_spans": []
     },
     {
@@ -10479,18 +8281,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "SONUSCORP_03_12_1997-EX-10.11-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
@@ -10562,24 +8352,6 @@
       ]
     },
     {
-      "contract": "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 20873,
-          "end": 20980,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -10633,18 +8405,6 @@
       ]
     },
     {
-      "contract": "SPORTHALEYINC_09_29_1997-EX-10.2-10-ENDORSEMENT AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "SYKESHEALTHPLANSERVICESINC_04_24_1998-EX-10.14-OUTSOURCING AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -10691,18 +8451,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "SYKESHEALTHPLANSERVICESINC_04_24_1998-EX-10.14-OUTSOURCING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
@@ -10789,24 +8537,6 @@
       ]
     },
     {
-      "contract": "ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor Agreement1",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 36685,
-          "end": 36803,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "SimplicityEsportsGamingCompany_20181130_8-K_EX-10.1_11444071_EX-10.1_Franchise Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -10855,18 +8585,6 @@
       ]
     },
     {
-      "contract": "SimplicityEsportsGamingCompany_20181130_8-K_EX-10.1_11444071_EX-10.1_Franchise Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -10913,29 +8631,6 @@
       "check_outcome": "ISSUE",
       "absence_finding": true,
       "gold_spans": []
-    },
-    {
-      "contract": "SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 19992,
-          "end": 20172,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 14734,
-          "end": 14863,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
     },
     {
       "contract": "StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement",
@@ -11008,24 +8703,6 @@
           "start": 1507,
           "end": 1657,
           "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 32697,
-          "end": 32902,
-          "finding_evidence_coverage": 1.0
         }
       ]
     },
@@ -11124,18 +8801,6 @@
       ]
     },
     {
-      "contract": "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "SteelVaultCorp_20081224_10-K_EX-10.16_3074935_EX-10.16_Affiliate Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -11175,18 +8840,6 @@
       "contract": "SteelVaultCorp_20081224_10-K_EX-10.16_3074935_EX-10.16_Affiliate Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
-      "contract": "SteelVaultCorp_20081224_10-K_EX-10.16_3074935_EX-10.16_Affiliate Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": true,
       "label_alignment": "FP",
@@ -11275,29 +8928,6 @@
       ]
     },
     {
-      "contract": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 26379,
-          "end": 26785,
-          "finding_evidence_coverage": 1.0
-        },
-        {
-          "start": 39718,
-          "end": 39839,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -11341,24 +8971,6 @@
         {
           "start": 4147,
           "end": 4436,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 3573,
-          "end": 3719,
           "finding_evidence_coverage": 1.0
         }
       ]
@@ -11412,18 +9024,6 @@
       ]
     },
     {
-      "contract": "TRANSPHORM,INC_02_14_2020-EX-10.12(1)-JOINT VENTURE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "TcPipelinesLp_20160226_10-K_EX-99.12_9454048_EX-99.12_Transportation Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -11457,18 +9057,6 @@
       "contract": "TcPipelinesLp_20160226_10-K_EX-99.12_9454048_EX-99.12_Transportation Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "TcPipelinesLp_20160226_10-K_EX-99.12_9454048_EX-99.12_Transportation Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -11547,18 +9135,6 @@
       ]
     },
     {
-      "contract": "TheglobeComInc_19990503_S-1A_EX-10.20_5416126_EX-10.20_Co-Branding Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "TodosMedicalLtd_20190328_20-F_EX-4.10_11587157_EX-4.10_Marketing Agreement_ Reseller Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -11618,18 +9194,6 @@
       ]
     },
     {
-      "contract": "TodosMedicalLtd_20190328_20-F_EX-4.10_11587157_EX-4.10_Marketing Agreement_ Reseller Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -11661,7 +9225,7 @@
         {
           "start": 54535,
           "end": 54917,
-          "finding_evidence_coverage": 1.0
+          "finding_evidence_coverage": 0.0
         }
       ]
     },
@@ -11679,24 +9243,6 @@
         {
           "start": 48888,
           "end": 49176,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
-      "contract": "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 43112,
-          "end": 43530,
           "finding_evidence_coverage": 0.0
         }
       ]
@@ -11766,24 +9312,6 @@
       ]
     },
     {
-      "contract": "UAGHINC_04_14_2004-EX-10.18-MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 1633,
-          "end": 1813,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "UnionDentalHoldingsInc_20050204_8-KA_EX-10_3345577_EX-10_Affiliate Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -11818,24 +9346,6 @@
       "check_outcome": "ISSUE",
       "absence_finding": true,
       "gold_spans": []
-    },
-    {
-      "contract": "UnionDentalHoldingsInc_20050204_8-KA_EX-10_3345577_EX-10_Affiliate Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 6029,
-          "end": 6252,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
     },
     {
       "contract": "UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate Agreement 2",
@@ -11891,18 +9401,6 @@
       ]
     },
     {
-      "contract": "UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate Agreement 2",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -11942,18 +9440,6 @@
       "matched_block_overlaps_label": false,
       "check_outcome": "ISSUE",
       "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
       "gold_spans": []
     },
     {
@@ -12021,24 +9507,6 @@
       ]
     },
     {
-      "contract": "VAXCYTE,INC_05_22_2020-EX-10.19-SUPPLY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": false,
-      "label_alignment": "FN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": [
-        {
-          "start": 81266,
-          "end": 82075,
-          "finding_evidence_coverage": 0.0
-        }
-      ]
-    },
-    {
       "contract": "VERSOTECHNOLOGIESINC_12_28_2007-EX-99.3-INTELLECTUAL PROPERTY AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -12078,18 +9546,6 @@
       "matched_block_overlaps_label": false,
       "check_outcome": "NEEDS_REVIEW",
       "absence_finding": false,
-      "gold_spans": []
-    },
-    {
-      "contract": "VERSOTECHNOLOGIESINC_12_28_2007-EX-99.3-INTELLECTUAL PROPERTY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
       "gold_spans": []
     },
     {
@@ -12155,18 +9611,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "VISIUMTECHNOLOGIES,INC_10_20_2004-EX-10.20-DISTRIBUTOR AGREEMENT",
@@ -12248,18 +9692,6 @@
       ]
     },
     {
-      "contract": "VISIUMTECHNOLOGIES,INC_10_20_2004-EX-10.20-DISTRIBUTOR AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -12324,18 +9756,6 @@
       ]
     },
     {
-      "contract": "VITAMINSHOPPECOMINC_09_13_1999-EX-10.26-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "VNUE,INC_07_10_2015-EX-10.1-SPONSORSHIP AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -12390,18 +9810,6 @@
       ]
     },
     {
-      "contract": "VNUE,INC_07_10_2015-EX-10.1-SPONSORSHIP AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "VgrabCommunicationsInc_20200129_10-K_EX-10.33_11958828_EX-10.33_Development Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -12442,24 +9850,6 @@
       "check_outcome": "ISSUE",
       "absence_finding": true,
       "gold_spans": []
-    },
-    {
-      "contract": "VgrabCommunicationsInc_20200129_10-K_EX-10.33_11958828_EX-10.33_Development Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 11265,
-          "end": 11359,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
     },
     {
       "contract": "VirtuosoSurgicalInc_20191227_1-A_EX1A-6 MAT CTRCT_11933379_EX1A-6 MAT CTRCT_License Agreement",
@@ -12516,24 +9906,6 @@
         {
           "start": 14426,
           "end": 14844,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
-      "contract": "VirtuosoSurgicalInc_20191227_1-A_EX1A-6 MAT CTRCT_11933379_EX1A-6 MAT CTRCT_License Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 11942,
-          "end": 12094,
           "finding_evidence_coverage": 1.0
         }
       ]
@@ -12623,24 +9995,6 @@
       ]
     },
     {
-      "contract": "VitalibisInc_20180316_8-K_EX-10.2_11100168_EX-10.2_Hosting Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": true,
-      "located_by_rule": true,
-      "label_alignment": "TP",
-      "matched_block_overlaps_label": true,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": [
-        {
-          "start": 26016,
-          "end": 26159,
-          "finding_evidence_coverage": 1.0
-        }
-      ]
-    },
-    {
       "contract": "VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -12674,18 +10028,6 @@
       "contract": "VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -12759,18 +10101,6 @@
       ]
     },
     {
-      "contract": "WARNINGMANAGEMENTSERVICESINC_12_10_1999-EX-10-ENDORSEMENT AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "WELLSFARGOMORTGAGEBACKEDSECURITIES2006-6TRUST_05_11_2006-EX-10.3-Yield Maintenance Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -12823,18 +10153,6 @@
           "finding_evidence_coverage": 0.0
         }
       ]
-    },
-    {
-      "contract": "WELLSFARGOMORTGAGEBACKEDSECURITIES2006-6TRUST_05_11_2006-EX-10.3-Yield Maintenance Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
@@ -12906,18 +10224,6 @@
       ]
     },
     {
-      "contract": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT - Intellectual Property Rights                 Confidentiality and Non-Use Obligations Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -12945,18 +10251,6 @@
       "contract": "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT - Intellectual Property Rights                 Confidentiality and Non-Use Obligations Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT - Intellectual Property Rights                 Confidentiality and Non-Use Obligations Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -13030,18 +10324,6 @@
       ]
     },
     {
-      "contract": "WaterNowInc_20191120_10-Q_EX-10.12_11900227_EX-10.12_Distributor Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "XACCT Technologies, Inc.SUPPORT AND MAINTENANCE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -13091,18 +10373,6 @@
       "contract": "XACCT Technologies, Inc.SUPPORT AND MAINTENANCE AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "XACCT Technologies, Inc.SUPPORT AND MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -13176,18 +10446,6 @@
       ]
     },
     {
-      "contract": "XENCORINC_10_25_2013-EX-10.24-COLLABORATION AGREEMENT (3)",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "NEEDS_REVIEW",
-      "absence_finding": false,
-      "gold_spans": []
-    },
-    {
       "contract": "XLITECHNOLOGIES,INC_12_02_2015-EX-10.02-STRATEGIC ALLIANCE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -13224,18 +10482,6 @@
       "gold_spans": []
     },
     {
-      "contract": "XLITECHNOLOGIES,INC_12_02_2015-EX-10.02-STRATEGIC ALLIANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "XLITECHNOLOGIES,INC_12_11_2015-EX-10.1-Sponsorship Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -13263,18 +10509,6 @@
       "contract": "XLITECHNOLOGIES,INC_12_11_2015-EX-10.1-Sponsorship Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "XLITECHNOLOGIES,INC_12_11_2015-EX-10.1-Sponsorship Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -13336,18 +10570,6 @@
           "finding_evidence_coverage": 1.0
         }
       ]
-    },
-    {
-      "contract": "XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
     },
     {
       "contract": "ZEBRATECHNOLOGIESCORP_04_16_2014-EX-10.1-INTELLECTUAL PROPERTY AGREEMENT",
@@ -13414,18 +10636,6 @@
       ]
     },
     {
-      "contract": "ZEBRATECHNOLOGIESCORP_04_16_2014-EX-10.1-INTELLECTUAL PROPERTY AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -13453,18 +10663,6 @@
       "contract": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",
@@ -13505,7 +10703,7 @@
         {
           "start": 18961,
           "end": 19159,
-          "finding_evidence_coverage": 0.0
+          "finding_evidence_coverage": 1.0
         },
         {
           "start": 22930,
@@ -13543,18 +10741,6 @@
       ]
     },
     {
-      "contract": "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
-      "gold_present": false,
-      "located_by_rule": true,
-      "label_alignment": "FP",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
       "contract": "ZtoExpressCaymanInc_20160930_F-1_EX-10.10_9752871_EX-10.10_Transportation Agreement",
       "category": "Governing Law",
       "rule_id": "governing-law",
@@ -13582,18 +10768,6 @@
       "contract": "ZtoExpressCaymanInc_20160930_F-1_EX-10.10_9752871_EX-10.10_Transportation Agreement",
       "category": "Anti-Assignment",
       "rule_id": "assignment",
-      "gold_present": false,
-      "located_by_rule": false,
-      "label_alignment": "TN",
-      "matched_block_overlaps_label": false,
-      "check_outcome": "ISSUE",
-      "absence_finding": true,
-      "gold_spans": []
-    },
-    {
-      "contract": "ZtoExpressCaymanInc_20160930_F-1_EX-10.10_9752871_EX-10.10_Transportation Agreement",
-      "category": "Termination For Convenience",
-      "rule_id": "termination-convenience",
       "gold_present": false,
       "located_by_rule": false,
       "label_alignment": "TN",

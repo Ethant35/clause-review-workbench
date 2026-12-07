@@ -90,6 +90,10 @@ def evaluate(path, split="test"):
             cursor = spans[block["id"]][1]
         by_rule = {c["rule_id"]: c for c in checks}
         for category, rule_id in MAPPING.items():
+            if rule_id not in by_rule:
+                # Withdrawn from the shipped policy; nothing is located or claimed.
+                counts[category]["withdrawn"] += 1
+                continue
             gold = qas[category]["answers"]
             related = [issue for issue in issues if issue["rule_id"] == rule_id]
             # COMPLIANT means located text, not a legal correctness label.

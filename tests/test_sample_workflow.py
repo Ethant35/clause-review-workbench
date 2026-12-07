@@ -19,13 +19,13 @@ def test_full_sample_preserves_screening_and_exposes_exception_and_cost():
     assert all(validate_evidence(issue, document) for issue in issues)
     assert not any(issue["absence"] for issue in issues)
     by_rule = {issue["rule_id"]: issue for issue in issues}
-    assert {"unilateral-amendment", "liability-cap", "termination-convenience"} <= by_rule.keys()
+    assert {"unilateral-amendment", "liability-cap"} <= by_rule.keys()
+    # Termination for convenience is withdrawn (policy 1.0.2): no finding or cost link.
+    assert "termination-convenience" not in by_rule
     assert by_rule["unilateral-amendment"]["confidence"] == "OBJECTIVE"
     cap = by_rule["liability-cap"]
     assert cap["confidence"] == "NEEDS_REVIEW"
     cap_links = [link for link in cap["interactions"] if link["kind"] == "cap-exception"]
     assert any(link["separate_limit_located"] for link in cap_links)
     assert any("twice the fees" in anchor["text"] for link in cap_links for anchor in link["evidence"])
-    cost = by_rule["termination-convenience"]
-    assert any(link["kind"] == "termination-cost" for link in cost["interactions"])
-    assert "remaining fees" in " ".join(anchor["text"] for link in cost["interactions"] for anchor in link["evidence"])
+    assert not any(link["kind"] == "termination-cost" for issue in issues for link in issue.get("interactions", []))

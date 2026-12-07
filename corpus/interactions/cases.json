@@ -172,14 +172,9 @@
         "Either party may terminate for convenience with 30 days written notice.",
         "Upon termination for convenience, Customer shall pay all remaining fees for the term."
       ],
-      "expected_kinds": [
-        "termination-cost"
-      ],
-      "expected_outcome": "NEEDS_REVIEW",
-      "expected_evidence": [
-        0,
-        1
-      ]
+      "expected_kinds": [],
+      "expected_outcome": "WITHDRAWN",
+      "note": "Rule withdrawn in policy 1.0.2; a saved policy listing it gets WITHDRAWN and no related-clause effects."
     },
     {
       "id": "exit-no-refund",
@@ -188,14 +183,9 @@
         "Either party may terminate for convenience with 30 days written notice.",
         "Upon termination for convenience, prepaid fees will not be refunded."
       ],
-      "expected_kinds": [
-        "termination-cost"
-      ],
-      "expected_outcome": "NEEDS_REVIEW",
-      "expected_evidence": [
-        0,
-        1
-      ]
+      "expected_kinds": [],
+      "expected_outcome": "WITHDRAWN",
+      "note": "Rule withdrawn in policy 1.0.2; a saved policy listing it gets WITHDRAWN and no related-clause effects."
     },
     {
       "id": "exit-breach-only",
@@ -205,7 +195,8 @@
         "Upon termination for breach, Customer shall pay all remaining fees for the term."
       ],
       "expected_kinds": [],
-      "expected_outcome": "COMPLIANT"
+      "expected_outcome": "WITHDRAWN",
+      "note": "Rule withdrawn in policy 1.0.2; a saved policy listing it gets WITHDRAWN and no related-clause effects."
     },
     {
       "id": "exit-negated-payment",
@@ -215,7 +206,8 @@
         "Upon termination for convenience, Customer is not required to pay any remaining fees."
       ],
       "expected_kinds": [],
-      "expected_outcome": "NEEDS_REVIEW"
+      "expected_outcome": "WITHDRAWN",
+      "note": "Rule withdrawn in policy 1.0.2; a saved policy listing it gets WITHDRAWN and no related-clause effects."
     },
     {
       "id": "exit-refund-positive",
@@ -225,7 +217,8 @@
         "Upon termination for convenience, Provider shall refund unused prepaid fees."
       ],
       "expected_kinds": [],
-      "expected_outcome": "NEEDS_REVIEW"
+      "expected_outcome": "WITHDRAWN",
+      "note": "Rule withdrawn in policy 1.0.2; a saved policy listing it gets WITHDRAWN and no related-clause effects."
     },
     {
       "id": "reference-found",
@@ -418,7 +411,8 @@
         "No fees are owed upon termination for convenience. Upon termination for breach, Customer shall pay all remaining fees."
       ],
       "expected_kinds": [],
-      "expected_outcome": "NEEDS_REVIEW"
+      "expected_outcome": "WITHDRAWN",
+      "note": "Rule withdrawn in policy 1.0.2; a saved policy listing it gets WITHDRAWN and no related-clause effects."
     },
     {
       "id": "reference-negated",
@@ -501,7 +495,8 @@
         "Except upon termination for convenience, Customer shall pay all remaining fees."
       ],
       "expected_kinds": [],
-      "expected_outcome": "NEEDS_REVIEW"
+      "expected_outcome": "WITHDRAWN",
+      "note": "Rule withdrawn in policy 1.0.2; a saved policy listing it gets WITHDRAWN and no related-clause effects."
     }
   ]
 }

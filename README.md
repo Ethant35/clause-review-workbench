@@ -1,9 +1,14 @@
 # clause-review-workbench
 
+**Unreleased (main):** Commercial contracts 1.0.2 broadens liability-cap detection
+and **withdraws termination for convenience** from supported analysis. That rule missed
+a held-out accuracy bar that was set before tuning. The app no longer checks the
+category: reviews show "Not checked", saved policies that still list the rule return
+**Withdrawn**, and exports say so. Review termination rights manually.
+
 Version 1.5.1 includes clearer document identity and source-check guidance, truthful
-export timestamps, and targeted commercial-policy matching repairs. On upgrade,
-select Commercial contracts 1.0.1 for new reviews; saved policies and reviews remain
-unchanged. Version 1.5.0 added clean revision comparison and extraction checks. See [revision comparison](docs/revision-comparison.md)
+export timestamps, and targeted commercial-policy matching repairs. Saved policies and
+reviews remain unchanged on upgrade. Version 1.5.0 added clean revision comparison and extraction checks. See [revision comparison](docs/revision-comparison.md)
 for the workflow and [external-label evaluation](docs/legal-evaluation.md) for
 measured clause-detection gaps. No independent legal-quality acceptance is claimed.
 
@@ -72,7 +77,7 @@ Development UI: [localhost port 5173](http://127.0.0.1:5173), with `/api` proxie
 6. Open “Saved playbook alternatives and fallback” for the selected finding. These positions come from the saved policy, not the contract or a verified legal standard. Later policy edits do not change earlier review guidance.
 7. Export Markdown, DOCX, or JSON. Delete documents to remove sources and associated local review records.
 
-The commercial playbook covers confidentiality, exclusions, permitted disclosures, term/expiration, automatic renewal, termination for convenience, termination for breach, liability cap, cap exceptions, indemnification, IP ownership, payment, unilateral amendment, data protection, subprocessors, audit rights, governing law, and assignment. The NDA playbook selects six relevant categories. Oregon governing-law preference is illustrative and configurable.
+The commercial playbook covers confidentiality, exclusions, permitted disclosures, term/expiration, automatic renewal, termination for breach, liability cap, cap exceptions, indemnification, IP ownership, payment, unilateral amendment, data protection, subprocessors, audit rights, governing law, and assignment. The NDA playbook selects six relevant categories. Oregon governing-law preference is illustrative and configurable. Termination for convenience is not checked; it was withdrawn in policy 1.0.2 (see [external-label evaluation](docs/legal-evaluation.md)).
 
 ## Optional OpenRouter assistance
 

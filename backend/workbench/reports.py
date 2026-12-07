@@ -40,6 +40,8 @@ def export(review, document, format):
         return json.dumps(report, ensure_ascii=False, indent=2).encode(), "application/json", "json"
     title = "Contract review report"
     intro = f"Document: {document['name']}\nPlaybook: {review['playbook_name']}\nAI status: {review['ai_status']}\n{report['notice']}"
+    if review.get("unsupported_notice"):
+        intro += "\n" + review["unsupported_notice"]
     if review.get("source_warnings"):
         intro += "\nSource limitations: " + " ".join(review["source_warnings"])
     visual_check = review.get("source_visual_check") or {}
