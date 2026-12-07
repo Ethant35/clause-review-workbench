@@ -48,6 +48,7 @@ npm --prefix frontend run build
 .venv/bin/python tests/frontend_readiness_e2e.py
 .venv/bin/python tests/frontend_state_e2e.py
 .venv/bin/python tests/frontend_zoom_e2e.py
+.venv/bin/python tests/tracked_changes_e2e.py
 .venv/bin/python tests/upgrade_e2e.py --baseline v1.0.0
 .venv/bin/python tests/upgrade_e2e.py --baseline v1.0.1
 .venv/bin/python tests/upgrade_e2e.py --baseline v1.1.0
