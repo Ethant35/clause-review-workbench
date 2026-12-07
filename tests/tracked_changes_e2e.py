@@ -18,7 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tests.test_tracked_changes import CAP, dele, docx, ins, run  # noqa: E402
+from tests.test_tracked_changes import CAP, dele, docx, ins, run
 
 ARTIFACTS = ROOT / "artifacts"
 ARTIFACTS.mkdir(exist_ok=True)
