@@ -128,7 +128,12 @@ def run(output):
     correct=r.status_code==status
     if correct and status==422:correct=message.casefold() in r.json()['detail'].casefold()
     if status==201 and r.status_code==201:
-     doc=r.json();correct=correct and TARGET==' '.join(doc['text'].split()) and c.get('/api/documents/'+doc['id']+'/original').content==data
+     doc=r.json()
+     if kind=='moved-text':
+      # Tracked move: present in the proposed version only, never silently dropped.
+      original=doc['tracked_changes']['views']['original']['text']
+      correct=correct and TARGET in doc['text'] and TARGET not in original and c.get('/api/documents/'+doc['id']+'/original').content==data
+     else:correct=correct and TARGET==' '.join(doc['text'].split()) and c.get('/api/documents/'+doc['id']+'/original').content==data
     results.append({'id':kind,'format':fmt,'expected_http':status,'actual_http':r.status_code,'pass':correct})
    results.append({'id':'offline-network','pass':network.read_text()==''})
  finally:
