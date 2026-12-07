@@ -152,3 +152,43 @@ def test_untracked_docx_extraction_is_unchanged():
     document = extract(data)
     assert document["text"] == "Alpha clause.\n\nBeta clause."
     assert [b["id"] for b in document["blocks"]] == ["b1", "b2"]
+
+
+def test_api_reviews_each_version_with_exact_citations(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    from backend.workbench import store
+    from backend.workbench.main import app
+    monkeypatch.setattr(store, "DATA", tmp_path); monkeypatch.setattr(store, "RETENTION_DAYS", 0)
+    data = docx(CAP + "<w:p>" + run("Governed by ") + dele("New York") + ins("Delaware") + run(" law.") + "</w:p>")
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        doc = client.post("/api/documents", files={"file": ("redline.docx", data)}).json()
+        assert doc["tracked_changes"]["insertions"] == 2
+        assert "tracked_changes" not in client.get("/api/documents").json()[0]
+        missing = client.post(f"/api/documents/{doc['id']}/reviews", json={"playbook_id": "commercial"})
+        assert missing.status_code == 422 and "proposed or original" in missing.text
+        reviews = {}
+        for version in ("proposed", "original"):
+            response = client.post(f"/api/documents/{doc['id']}/reviews", json={"playbook_id": "commercial", "text_version": version})
+            assert response.status_code == 201, response.text
+            review = response.json(); reviews[version] = review
+            assert review["text_version"] == version
+            view = document_view(client.get(f"/api/documents/{doc['id']}").json(), version)
+            for issue in review["issues"]:
+                anchors = [issue["source_anchor"]] + [a for r in issue.get("interactions", []) for a in r["evidence"]]
+                assert all(view["text"][a["start"]:a["end"]] == a["text"] for a in anchors if a)
+            body = client.get(f"/api/reviews/{review['id']}/export?format=markdown").text
+            assert f"Analyzed text: {version} version" in body
+        comparison = client.get(f"/api/reviews/{reviews['proposed']['id']}/comparison", params={"baseline_review_id": reviews["original"]["id"]})
+        assert comparison.status_code == 200, comparison.text
+        assert client.get(f"/api/documents/{doc['id']}/original").content == data
+        plain = client.post("/api/documents", files={"file": ("plain.txt", b"Governed by Delaware law.")}).json()
+        bad = client.post(f"/api/documents/{plain['id']}/reviews", json={"playbook_id": "commercial", "text_version": "original"})
+        assert bad.status_code == 422
+
+
+def test_wholly_inserted_document_has_an_empty_original_that_cannot_be_reviewed():
+    document = extract(docx("<w:p>" + ins("Entire new agreement.") + "</w:p>"))
+    assert document["text"] == "Entire new agreement."
+    assert document["tracked_changes"]["views"]["original"] == {"text": "", "blocks": []}
+    with pytest.raises(ValueError, match="no text"):
+        document_view(document, "original")

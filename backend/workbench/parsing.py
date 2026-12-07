@@ -330,9 +330,8 @@ def extract(data: bytes):
     result = dict(extraction_revision=EXTRACTION_REVISION, format=fmt, text=text, blocks=blocks, warnings=warnings, visual_check=visual_check, image_manifest=image_manifest)
     if fmt == "docx" and tracked:
         original_rows, original_metadata = tracked_changes.pop("original_rows")
-        if not original_rows:
-            raise ParseError("The original version (all tracked changes rejected) contains no extractable text.")
-        original_text, original_blocks = _build_blocks(original_rows, original_metadata, "o")
+        # Everything may be a proposed insertion; the original version is then empty.
+        original_text, original_blocks = _build_blocks(original_rows, original_metadata, "o") if original_rows else ("", [])
         tracked_changes["views"] = {"original": {"text": original_text, "blocks": original_blocks}}
         result["tracked_changes"] = tracked_changes
     return result
@@ -468,5 +467,7 @@ def document_view(document, version=None):
         return document
     if version == "original":
         view = tracked["views"]["original"]
+        if not view["blocks"]:
+            raise ValueError("The original version (all tracked changes rejected) has no text to analyze.")
         return {**document, "text": view["text"], "blocks": view["blocks"]}
     raise ValueError("Choose the proposed or original version of this tracked-change document.")

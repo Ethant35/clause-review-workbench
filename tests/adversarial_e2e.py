@@ -28,7 +28,7 @@ ROOT=Path(__file__).resolve().parents[1]
 STRUCTURAL={
  'altchunk':('docx',422,'embedded'),
  'inline-control':('docx',422,'content control'),
- 'moved-text':('docx',422,'revision'),
+ 'moved-text':('docx',201,None),
  'hidden-text':('docx',422,'hidden'),
  'hidden-style':('docx',422,'hidden'),
  'hidden-defaults':('docx',422,'hidden'),

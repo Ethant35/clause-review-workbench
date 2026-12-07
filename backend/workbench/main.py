@@ -25,6 +25,7 @@ from .relations import InteractionLimit
 from .engine import analyze
 from .reports import export
 from .ai import assist, AIError
+from .parsing import document_view
 from .safety import EXTRACTION_REVISION, REVIEW_REVISION, WITHDRAWN_RULES, review_view, visual_check_current
 from .usability_intake import router as usability_intake_router
 from .playbook_settings import router as playbook_settings_router
@@ -195,7 +196,7 @@ def health():
 @app.get("/api/documents")
 def documents(limit: int = Query(100, ge=1, le=100), offset: int = Query(0, ge=0)):
     with store.db() as c:
-        return [json.loads(r[0]) for r in c.execute("SELECT json_remove(data, '$.text', '$.blocks', '$.warnings') FROM documents ORDER BY created DESC, id DESC LIMIT ? OFFSET ?", (limit, offset))]
+        return [json.loads(r[0]) for r in c.execute("SELECT json_remove(data, '$.text', '$.blocks', '$.warnings', '$.tracked_changes') FROM documents ORDER BY created DESC, id DESC LIMIT ? OFFSET ?", (limit, offset))]
 
 def parse_bytes(data):
     try:
@@ -309,6 +310,10 @@ def run_review(id: str, body: ReviewInput):
         raise HTTPException(409, "Compare the original pages, image regions and reading order with extracted text, then confirm the visual check before reviewing.")
     pb = parse_playbook(require("playbooks", body.playbook_id)["yaml"])
     try:
+        doc = document_view(doc, body.text_version)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    try:
         issues, checks = analyze(doc, pb)
     except InteractionLimit as exc:
         raise HTTPException(422, str(exc)) from exc
@@ -316,6 +321,8 @@ def run_review(id: str, body: ReviewInput):
         raise HTTPException(422, "Playbook pattern exceeded its processing time limit") from exc
     review = dict(id=str(uuid.uuid4()), review_revision=REVIEW_REVISION, extraction_revision=EXTRACTION_REVISION, document_id=id, playbook_id=body.playbook_id, playbook_name=pb.name, created_at=now(), issues=issues, checks=checks, ai_status="NOT_REQUESTED", ai_error=None, playbook_snapshot=pb.model_dump(), source_warnings=list(doc.get("warnings") or []), source_visual_check=dict(doc.get("visual_check") or {}))
     review.update(source_sha256=doc["sha256"], source_text_sha256=text_digest(doc))
+    if body.text_version is not None:
+        review["text_version"] = body.text_version
     with store.db() as c:
         c.execute("INSERT INTO reviews VALUES(?,?,?)", (review["id"], id, json.dumps(review)))
     return review_view(review)
@@ -330,7 +337,7 @@ def comparison(id: str, baseline_review_id: str, download: bool = False):
     before, after = require("reviews", baseline_review_id), require("reviews", id)
     docs = []
     for saved in (before, after):
-        doc = require("documents", saved["document_id"])
+        doc = document_view(require("documents", saved["document_id"]), saved.get("text_version"))
         verify_document_original(doc)
         if (saved.get("source_sha256", doc["sha256"]) != doc["sha256"] or
                 saved.get("source_text_sha256", text_digest(doc)) != text_digest(doc)):
@@ -365,7 +372,7 @@ def decision(id: str, issue_id: str, body: Decision):
 def report(id: str, format: str = "json"):
     if format not in {"json", "markdown", "docx"}: raise HTTPException(422, "Unknown export format")
     rev = require("reviews", id)
-    doc = require("documents", rev["document_id"])
+    doc = document_view(require("documents", rev["document_id"]), rev.get("text_version"))
     verify_document_original(doc)
     data, mime, ext = export(rev, doc, format)
     return Response(data, media_type=mime, headers={"Content-Disposition": f'attachment; filename="review-{id}.{ext}"'})
@@ -375,7 +382,7 @@ async def ai_review(id: str, body: AIInput):
     if not body.consent: raise HTTPException(403, "Explicit external transmission consent is required")
     async with AI_LOCK:
         rev = require("reviews", id)
-        doc = require("documents", rev["document_id"])
+        doc = document_view(require("documents", rev["document_id"]), rev.get("text_version"))
         verify_document_original(doc)
         if doc.get("extraction_revision") != EXTRACTION_REVISION or rev.get("review_revision") != REVIEW_REVISION:
             raise HTTPException(409, "Historical extraction/review is unverified. Re-upload the original and run a new review before AI assistance.")
