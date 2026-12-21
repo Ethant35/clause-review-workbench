@@ -83,8 +83,9 @@ inserted text is underlined, deleted text is struck through, and screen readers 
 "Inserted" or "Deleted". Before running a review, choose **Text to analyze**: proposed
 (all changes accepted) or original (all changes rejected). The review, its citations
 and its exports name that version. To compare the two, run one review of each and use
-Revisions. The uploaded file is never modified. Tracked table-cell insertions,
-deletions or merges are rejected; formatting-only revisions are not shown.
+Revisions. The uploaded file is never modified. Inserted, deleted,
+merged and split table cells are supported. A tracked merge that hides text inside a
+merged cell is rejected. Formatting-only revisions are not shown.
 
 **Redline export (DOCX originals).** In a finding, write a **Proposed edit**: the full
 replacement for the cited passage, or a new clause when none was found. Then choose

@@ -12,7 +12,7 @@ from lxml import etree
 from backend.workbench import redline
 from backend.workbench.parsing import document_view, extract
 from backend.workbench.redline import RedlineError, build_redline, edit_operations
-from tests.test_tracked_changes import dele, docx, ins, run
+from tests.test_tracked_changes import cell, dele, docx, ins, mark, run, table
 
 NS = redline.NS
 
@@ -123,6 +123,18 @@ def test_deleting_inside_another_authors_insertion_and_move():
     document = extract(data)
     result = build_redline(review([issue(document, "b1", proposed_text="Keep text moved here")], "proposed"), document, data)
     assert views(result) == (["Keep text moved here"], ["Keep "])
+
+
+def test_edits_inside_inserted_and_neighboring_cells():
+    data = docx(table(cell("Old", mark("cellDel")) + cell("New cap", mark("cellIns")) + cell("Term")))
+    document = extract(data)
+    result = build_redline(review([issue(document, "b1", proposed_text="New limit"), issue(document, "b2", proposed_text="Term end")], "proposed"), document, data)
+    assert views(result) == (["New limit", "Term end"], ["Old", "Term"])
+    before, after = part(data), part(result)
+    assert [len(x.findall(f".//{NS}{t}")) for x in (before, after) for t in ("cellIns", "cellDel")] == [1, 1, 1, 1]
+    original = document_view(document, "original")
+    with pytest.raises(RedlineError, match="already has tracked changes"):
+        build_redline(review([issue(original, "o1", proposed_text="Older")], "original"), original, data)
 
 
 def test_original_version_edits_only_where_nothing_is_tracked():

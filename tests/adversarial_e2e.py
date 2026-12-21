@@ -29,6 +29,10 @@ STRUCTURAL={
  'altchunk':('docx',422,'embedded'),
  'inline-control':('docx',422,'content control'),
  'moved-text':('docx',201,None),
+ 'cell-inserted':('docx',201,None),
+ 'cell-deleted':('docx',201,None),
+ 'cell-nested-in-deleted-row':('docx',201,None),
+ 'cell-merge-hides-text':('docx',422,'hides text'),
  'hidden-text':('docx',422,'hidden'),
  'hidden-style':('docx',422,'hidden'),
  'hidden-defaults':('docx',422,'hidden'),
@@ -67,6 +71,15 @@ def special(kind):
    s=OxmlElement('w:sdt');content=OxmlElement('w:sdtContent');r=OxmlElement('w:r');t=OxmlElement('w:t');t.text=TARGET;r.append(t);content.append(r);s.append(content);p._p.append(s)
   elif kind=='moved-text':
    m=OxmlElement('w:moveTo');r=OxmlElement('w:r');t=OxmlElement('w:t');t.text=TARGET;r.append(t);m.append(r);p._p.append(m)
+  elif kind.startswith('cell-'):
+   # Only the table structure carries the revision; the runs look ordinary.
+   table=d.add_table(rows=2,cols=1);target=table.cell(1,0)
+   if kind=='cell-nested-in-deleted-row':target.add_table(1,1).cell(0,0).text=TARGET
+   else:target.text=TARGET
+   name={'cell-inserted':'w:cellIns','cell-deleted':'w:cellDel','cell-merge-hides-text':'w:cellMerge','cell-nested-in-deleted-row':'w:del'}[kind]
+   mark=OxmlElement(name);mark.set(qn('w:id'),'5');mark.set(qn('w:author'),'Counterparty')
+   if name=='w:cellMerge':mark.set(qn('w:vMerge'),'cont')
+   (table.rows[1]._tr.get_or_add_trPr() if name=='w:del' else target._tc.get_or_add_tcPr()).append(mark)
   elif kind=='hidden-text':p.add_run(TARGET).font.hidden=True
   elif kind=='hidden-style':
    base=d.styles.add_style('HiddenBase',WD_STYLE_TYPE.CHARACTER);base.font.hidden=True
@@ -133,6 +146,11 @@ def run(output):
       # Tracked move: present in the proposed version only, never silently dropped.
       original=doc['tracked_changes']['views']['original']['text']
       correct=correct and TARGET in doc['text'] and TARGET not in original and c.get('/api/documents/'+doc['id']+'/original').content==data
+     elif kind.startswith('cell-'):
+      # Exactly one version holds the clause, and it is never dropped or shown in both.
+      original=doc['tracked_changes']['views']['original']['text'];proposed=doc['text']
+      if kind=='cell-inserted':proposed,original=original,proposed
+      correct=correct and TARGET not in proposed and TARGET in original and c.get('/api/documents/'+doc['id']+'/original').content==data
      else:correct=correct and TARGET==' '.join(doc['text'].split()) and c.get('/api/documents/'+doc['id']+'/original').content==data
     results.append({'id':kind,'format':fmt,'expected_http':status,'actual_http':r.status_code,'pass':correct})
    # Redline export: hostile text stays literal, structure and originals survive.

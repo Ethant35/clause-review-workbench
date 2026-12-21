@@ -170,12 +170,11 @@ def extract(data: bytes):
                             raise ParseError("DOCX headers or footers contain content that body extraction would omit. Supply a text-based PDF with all terms visible.")
                 if any(e.tag in {ns + "sym", ns + "subDoc"} for e in xml.iter()):
                     raise ParseError("DOCX symbols or linked subdocuments cannot be extracted faithfully. Supply a text-based PDF.")
-                tracked = any(e.tag in {ns + x for x in ("ins", "del", "moveFrom", "moveTo")} for e in xml.iter())
-                if any(e.tag in {ns + x for x in ("cellIns", "cellDel", "cellMerge")} for e in xml.iter()):
-                    raise ParseError("Tracked table-cell insertions, deletions or merges are unsupported. Resolve those revisions before upload.")
+                tracked = any(e.tag in {ns + x for x in ("ins", "del", "moveFrom", "moveTo", "cellIns", "cellDel", "cellMerge")} for e in xml.iter())
                 if any(e.tag == ns + "delInstrText" for e in xml.iter()):
                     raise ParseError("DOCX fields, drawings, or embedded objects are unsupported; their visible content may not match extracted text.")
-                formatting_revisions = any(e.tag in {ns + x for x in ("rPrChange", "pPrChange", "sectPrChange", "tblPrChange", "trPrChange", "tcPrChange", "numberingChange")} for e in xml.iter())
+                cell_revisions = {name: sum(e.tag == ns + name for e in xml.iter()) for name in ("cellIns", "cellDel", "cellMerge")}
+                formatting_revisions = any(e.tag in {ns + x for x in ("rPrChange", "pPrChange", "sectPrChange", "tblPrChange", "tblGridChange", "tblPrExChange", "trPrChange", "tcPrChange", "numberingChange")} for e in xml.iter())
                 if any(e.tag in {ns + "txbxContent", ns + "altChunk"} for e in xml.iter()):
                     raise ParseError("DOCX text boxes or embedded text imports are unsupported. Supply a text-based PDF.")
                 if any(e.tag == ns + "sdt" for e in xml.iter()):
@@ -302,7 +301,7 @@ def extract(data: bytes):
                     rows.append((p.text, None, kind, location))
                     block_metadata.append(metadata)
             if tracked:
-                rows, block_metadata, tracked_changes = _tracked_views(tracked_paragraphs, formatting_revisions)
+                rows, block_metadata, tracked_changes = _tracked_views(tracked_paragraphs, formatting_revisions, cell_revisions)
                 warnings.append(tracked_changes["summary"])
             warnings.append("DOCX anchors use body paragraph order, including table cells. Cell order does not establish how headings or merged cells qualify terms; compare the original table.")
             if has_comments:
@@ -353,20 +352,50 @@ def _build_blocks(rows, block_metadata, prefix):
 # Tracked changes. Text follows python-docx run semantics (w:t, w:tab, w:br,
 # w:cr, w:noBreakHyphen, w:ptab), plus w:delText for deleted runs. A run inside
 # w:ins/w:moveTo is inserted; inside w:del/w:moveFrom it is deleted; a run inside
-# both was inserted and then deleted and belongs to neither version. Row-level
-# insert/delete marks apply to every run in the row. A deleted paragraph mark joins
+# both was inserted and then deleted and belongs to neither version. Row marks
+# (w:trPr/w:ins|w:del) and cell marks (w:tcPr/w:cellIns|w:cellDel) apply to every
+# run inside, including nested tables. w:cellMerge changes which cells are joined,
+# not their words; see _merge_change. A deleted paragraph mark joins
 # the paragraph with the next one in the proposed version; an inserted mark joins
 # them in the original version.
 TEXT_TAGS = ("br", "cr", "noBreakHyphen", "ptab", "t", "tab")
 
 
+def _table_marks(elem, ns, row_tag, cell_tag):
+    """Row and cell marks of one kind around a paragraph, innermost first."""
+    found = []
+    for ancestor in elem.iterancestors():
+        path = {ns + "tr": "trPr/" + ns + row_tag, ns + "tc": "tcPr/" + ns + cell_tag}.get(ancestor.tag)
+        mark = ancestor.find(ns + path) if path else None
+        if mark is not None:
+            found.append(mark)
+    return found
+
+
+def _merge_change(elem, ns, segments):
+    """Describe a tracked vertical merge on the paragraph's cell.
+
+    A merge or split moves no words, so each version keeps the cell's own text. Word
+    leaves a continuation cell empty. Text inside one would be hidden in that version,
+    and nothing in the file says where it belongs, so the document is refused.
+    """
+    cell = next((a for a in elem.iterancestors() if a.tag == ns + "tc"), None)
+    mark = cell.find(ns + "tcPr/" + ns + "cellMerge") if cell is not None else None
+    if mark is None:
+        return None
+    now, before = mark.get(ns + "vMerge"), mark.get(ns + "vMergeOrig")
+    for state, keep in ((now, {"equal", "insert"}), (before, {"equal", "delete"})):
+        if state == "cont" and any(s["text"].strip() for s in segments if s["kind"] in keep):
+            raise ParseError("A tracked cell merge hides text in a merged table cell. Resolve that merge before upload.")
+    return "merged" if now and not before else "split" if before and not now else "merge changed"
+
+
 def _tracked_paragraph(elem, ns, kind, location, metadata):
-    row = next((a for a in elem.iterancestors() if a.tag == ns + "tr"), None)
-    row_insert = row is not None and row.find(ns + "trPr/" + ns + "ins") is not None
-    row_delete = row is not None and row.find(ns + "trPr/" + ns + "del") is not None
+    table_insert = _table_marks(elem, ns, "ins", "cellIns")
+    table_delete = _table_marks(elem, ns, "del", "cellDel")
     segments = []
     for run in elem.iter(ns + "r"):
-        inserted, deleted, moved, info = row_insert, row_delete, False, {}
+        inserted, deleted, moved, info = bool(table_insert), bool(table_delete), False, {}
         for ancestor in run.iterancestors():
             if ancestor is elem:
                 break
@@ -380,6 +409,10 @@ def _tracked_paragraph(elem, ns, kind, location, metadata):
             moved = moved or name.startswith("move")
             info.setdefault("author", ancestor.get(ns + "author"))
             info.setdefault("date", ancestor.get(ns + "date"))
+        # The run's own mark names its author; otherwise the cell or row mark does.
+        for mark in table_insert + table_delete:
+            info.setdefault("author", mark.get(ns + "author"))
+            info.setdefault("date", mark.get(ns + "date"))
         text = "".join(
             (child.text or "") if child.tag == ns + "delText" else str(child)
             for child in run if child.tag in {ns + t for t in TEXT_TAGS} | {ns + "delText"}
@@ -397,10 +430,13 @@ def _tracked_paragraph(elem, ns, kind, location, metadata):
         else:
             segments.append(segment)
     mark = elem.find(ns + "pPr/" + ns + "rPr")
-    return {"kind": kind, "location": location, "metadata": metadata, "segments": segments,
+    merge = _merge_change(elem, ns, segments)
+    cell_change = ("inserted" if any(m.tag == ns + "cellIns" for m in table_insert)
+                   else "deleted" if any(m.tag == ns + "cellDel" for m in table_delete) else merge)
+    return {"cell_change": cell_change, "kind": kind, "location": location, "metadata": metadata, "segments": segments,
             "parent": elem.getparent(),
-            "mark_inserted": row_insert or (mark is not None and mark.find(ns + "ins") is not None),
-            "mark_deleted": row_delete or (mark is not None and mark.find(ns + "del") is not None)}
+            "mark_inserted": bool(table_insert) or (mark is not None and mark.find(ns + "ins") is not None),
+            "mark_deleted": bool(table_delete) or (mark is not None and mark.find(ns + "del") is not None)}
 
 
 def _tracked_view(paragraphs, version, prefix):
@@ -424,7 +460,7 @@ def _tracked_view(paragraphs, version, prefix):
     return rows, metadata, block_for
 
 
-def _tracked_views(paragraphs, formatting_revisions):
+def _tracked_views(paragraphs, formatting_revisions, cell_revisions):
     rows, metadata, proposed_ids = _tracked_view(paragraphs, "proposed", "b")
     original_rows, original_metadata, original_ids = _tracked_view(paragraphs, "original", "o")
     counts = {"insertions": 0, "deletions": 0, "moves": 0}
@@ -441,13 +477,17 @@ def _tracked_views(paragraphs, formatting_revisions):
                 counts["deletions"] += 1
         redline.append({"location": paragraph["location"], "kind": paragraph["kind"], **paragraph["metadata"],
                         "segments": paragraph["segments"], "proposed_block": proposed_id, "original_block": original_id,
+                        "cell_change": paragraph["cell_change"],
                         "paragraph_mark": "inserted" if paragraph["mark_inserted"] else "deleted" if paragraph["mark_deleted"] else None})
     summary = (f"This DOCX contains tracked changes ({counts['insertions']} insertions, {counts['deletions']} deletions, "
                f"{counts['moves']} moves). Each review analyzes one version: proposed (all changes accepted) or "
                "original (all changes rejected). Citations point to that version's text. The original file is unchanged.")
+    if any(cell_revisions.values()):
+        summary += (f" Table cells: {cell_revisions['cellIns']} inserted, {cell_revisions['cellDel']} deleted, "
+                    f"{cell_revisions['cellMerge']} with a merge or split. Row and cell numbers count every cell in the marked-up file.")
     if formatting_revisions:
         summary += " Formatting-only revisions are not shown."
-    return rows, metadata, {**counts, "summary": summary, "formatting_revisions": formatting_revisions,
+    return rows, metadata, {**counts, "cell_revisions": cell_revisions, "summary": summary, "formatting_revisions": formatting_revisions,
                             "paragraphs": redline, "original_rows": (original_rows, original_metadata)}
 
 

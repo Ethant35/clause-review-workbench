@@ -16,7 +16,8 @@ Author: Ethan. December 2026. Analysis revision 7; extraction remains 6.
 - Tracked-change DOCX: accepted instead of rejected. The source view shows insertions
   and deletions distinctly. Each review analyzes the proposed or the original version,
   chosen by the reviewer; citations, exports and comparison use that version. Original
-  bytes are unchanged. Cell-level table revisions are still rejected. Extraction
+  bytes are unchanged. Inserted, deleted, merged and split table cells
+  resolve in both versions; a merge that hides cell text is rejected. Extraction
   revision stays 6: untracked files extract exactly as before.
 - DOCX redline export: a reviewer can write a proposed edit in a finding and download
   a new Word file with tracked changes and comments. Formatting, other authors' changes

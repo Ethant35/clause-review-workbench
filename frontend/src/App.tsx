@@ -10,7 +10,7 @@ import { RevisionComparison } from './RevisionComparison';
 type Doc = { id: string; name: string; format: string; created_at: string; state: string; sha256: string; source_document_id?: string | null; previous_document_id?: string };
 type Block = { id: string; text: string; start: number; end: number; page: number | null; kind: 'paragraph' | 'heading'; location: string };
 type Segment = { kind: 'equal' | 'insert' | 'delete' | 'inserted_then_deleted'; text: string; author?: string; date?: string; moved?: boolean };
-type RedlineParagraph = { location: string; kind: 'paragraph' | 'heading'; segments: Segment[]; proposed_block: string | null; original_block: string | null; paragraph_mark: 'inserted' | 'deleted' | null };
+type RedlineParagraph = { location: string; kind: 'paragraph' | 'heading'; segments: Segment[]; proposed_block: string | null; original_block: string | null; paragraph_mark: 'inserted' | 'deleted' | null; cell_change?: string | null };
 type TrackedChanges = { insertions: number; deletions: number; moves: number; summary: string; paragraphs: RedlineParagraph[]; views: { original: { text: string; blocks: Block[] } } };
 type TextVersion = 'proposed' | 'original';
 type DocDetail = Doc & { tracked_changes?: TrackedChanges; extraction_revision?: number; visual_check?: { status: string; manifest_sha256: string }; image_manifest?: Array<{ page: number; bbox: [number, number, number, number]; raw_bbox_points?: [number, number, number, number]; clipped?: boolean; width: number; height: number }>; text: string; blocks: Block[]; warnings: string[] };
@@ -480,7 +480,7 @@ function Redline({ tracked, version, anchorId }: { tracked: TrackedChanges; vers
       const block = version === 'original' ? paragraph.original_block : paragraph.proposed_block;
       const first = block && !seen.has(block); if (block) seen.add(block);
       return <article id={first ? `block-${block}` : undefined} className={`source-block ${block && block === anchorId ? 'source-highlight' : ''}`} key={index}>
-        <div><span className={`block-kind ${paragraph.kind}`}>{paragraph.kind}</span><span>{paragraph.location}{paragraph.paragraph_mark ? ` · paragraph break ${paragraph.paragraph_mark}` : ''}</span><code>{[paragraph.proposed_block, paragraph.original_block].filter(Boolean).join(' / ') || 'not in either version'}</code></div>
+        <div><span className={`block-kind ${paragraph.kind}`}>{paragraph.kind}</span><span>{paragraph.location}{paragraph.cell_change ? ` · cell ${paragraph.cell_change}` : ''}{paragraph.paragraph_mark && !['inserted', 'deleted'].includes(paragraph.cell_change ?? '') ? ` · paragraph break ${paragraph.paragraph_mark}` : ''}</span><code>{[paragraph.proposed_block, paragraph.original_block].filter(Boolean).join(' / ') || 'not in either version'}</code></div>
         <p>{paragraph.segments.map((segment, i) => segment.kind === 'equal' ? <span key={i}>{segment.text}</span>
           : segment.kind === 'insert' ? <ins key={i} className="tc-ins" title={label(segment)}><span className="sr-only">[Inserted{segment.moved ? ', moved' : ''}] </span>{segment.text}<span className="sr-only"> [end insertion]</span></ins>
           : <del key={i} className={`tc-del${segment.kind === 'inserted_then_deleted' ? ' tc-both' : ''}`} title={label(segment)}><span className="sr-only">[{segment.kind === 'delete' ? 'Deleted' : 'Inserted then deleted'}{segment.moved ? ', moved' : ''}] </span>{segment.text}<span className="sr-only"> [end deletion]</span></del>)}</p>
