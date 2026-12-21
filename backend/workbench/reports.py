@@ -8,6 +8,7 @@ from docx.oxml.ns import qn
 from .safety import review_view
 
 FIELDS = [("id", "Issue ID"), ("rule_id", "Rule ID"), ("severity", "Severity"), ("category", "Clause category"), ("observed_language", "Observed language"), ("source_anchor", "Source anchor"), ("explanation", "Explanation"), ("preferred_position", "Preferred contract position"), ("negotiating_response", "Suggested negotiating response"), ("status", "Reviewer status"), ("notes", "Reviewer notes"), ("confidence", "Confidence or uncertainty"), ("origin", "Analysis layer")]
+FIELDS.insert(11, ("proposed_text", "Reviewer proposed edit"))
 FIELDS.insert(7, ("interactions", "Related clauses and effect"))
 FIELDS.insert(10, ("playbook_guidance", "Saved playbook alternatives and fallback"))
 
@@ -31,7 +32,7 @@ def value(issue, field):
     if field == "source_anchor":
         a = issue[field]
         return f"{a['id']}; {a['location']}; extracted offsets [{a['start']}, {a['end']})" if a else "ABSENCE: No source passage"
-    return str(issue[field] or "(none)")
+    return str(issue.get(field) or "(none)")
 
 def export(review, document, format):
     review = review_view(review)

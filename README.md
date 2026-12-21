@@ -75,7 +75,8 @@ Development UI: [localhost port 5173](http://127.0.0.1:5173), with `/api` proxie
 4. Read “Related clauses and effect” when present. Inspect the cap, exception, definition, termination cost or qualified reference together. Each linked passage opens in source. A located reference is not a resolved legal conclusion.
 5. Confirm a finding, dismiss it, or leave it undecided; save reviewer notes. These decisions concern the flagged issue and do not approve or change contract terms. Open previous reviews after a restart. Rerunning creates a new review with a new policy snapshot.
 6. Open “Saved playbook alternatives and fallback” for the selected finding. These positions come from the saved policy, not the contract or a verified legal standard. Later policy edits do not change earlier review guidance.
-7. Export Markdown, DOCX, or JSON.
+7. Export Markdown, DOCX, or JSON, or a tracked-change redline of a DOCX original.
+   Delete documents to remove sources and associated local review records.
 
 **Tracked changes (DOCX).** A Word file with tracked changes opens as a redline:
 inserted text is underlined, deleted text is struck through, and screen readers hear
@@ -83,8 +84,20 @@ inserted text is underlined, deleted text is struck through, and screen readers 
 (all changes accepted) or original (all changes rejected). The review, its citations
 and its exports name that version. To compare the two, run one review of each and use
 Revisions. The uploaded file is never modified. Tracked table-cell insertions,
-deletions or merges are rejected; formatting-only revisions are not shown. The app
-does not yet export a redline. Delete documents to remove sources and associated local review records.
+deletions or merges are rejected; formatting-only revisions are not shown.
+
+**Redline export (DOCX originals).** In a finding, write a **Proposed edit**: the full
+replacement for the cited passage, or a new clause when none was found. Then choose
+**Export report… > Redline (tracked changes)** and enter the name to show on the changes.
+The app writes a new Word file. Your edits become tracked changes, word by word, with
+the original formatting. Findings become comments. Dismissed findings and reviewer
+notes are left out. Remove the comments before you send the file outside your team.
+New clauses go at the end of the document; move them to the right place. Changes that
+other people already tracked stay in place under their names. A passage with tracked
+changes can be edited only in a review of the proposed version. Digitally signed files
+are refused. The app reads each redline back before download, and gives no file if
+rejecting all changes does not reproduce the source. Automated checks cover the file
+structure; opening an export in Microsoft Word has not been tested.
 
 The commercial playbook covers confidentiality, exclusions, permitted disclosures, term/expiration, automatic renewal, termination for breach, liability cap, cap exceptions, indemnification, IP ownership, payment, unilateral amendment, data protection, subprocessors, audit rights, governing law, and assignment. The NDA playbook selects six relevant categories. Oregon governing-law preference is illustrative and configurable. Termination for convenience is not checked; it was withdrawn in policy 1.0.2 (see [external-label evaluation](docs/legal-evaluation.md)).
 

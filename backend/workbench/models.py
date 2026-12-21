@@ -67,11 +67,24 @@ class ReviewInput(Strict):
 class Decision(Strict):
     status: Literal["accepted", "rejected", "unresolved"] | None = None
     notes: str | None = Field(default=None, max_length=10000)
+    # Reviewer-authored replacement for the cited passage, or a new clause for an
+    # absence finding. An empty string clears the edit.
+    proposed_text: str | None = Field(default=None, max_length=20000)
+
+    @field_validator("proposed_text")
+    @classmethod
+    def xml_text(cls, value):
+        if value is None:
+            return value
+        if regex.search(r"[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\U00010000-\U0010FFFF]", value):
+            raise ValueError("Proposed text contains characters that a Word document cannot store")
+        value = value.replace("\r\n", "\n").replace("\r", "\n")
+        return value if value.strip() else ""
 
     @model_validator(mode="after")
     def nonempty_patch(self):
         if not self.model_fields_set or any(getattr(self, key) is None for key in self.model_fields_set):
-            raise ValueError("Supply status or notes; null values are not supported")
+            raise ValueError("Supply status, notes or proposed text; null values are not supported")
         return self
 
 class AIInput(Strict):

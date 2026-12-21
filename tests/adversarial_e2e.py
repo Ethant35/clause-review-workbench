@@ -135,6 +135,23 @@ def run(output):
       correct=correct and TARGET in doc['text'] and TARGET not in original and c.get('/api/documents/'+doc['id']+'/original').content==data
      else:correct=correct and TARGET==' '.join(doc['text'].split()) and c.get('/api/documents/'+doc['id']+'/original').content==data
     results.append({'id':kind,'format':fmt,'expected_http':status,'actual_http':r.status_code,'pass':correct})
+   # Redline export: hostile text stays literal, structure and originals survive.
+   for kind in ['table','hyperlink','moved-text']:
+    data=special(kind);doc=c.post('/api/documents',files={'file':(kind+'.docx',data)}).json()
+    body={'playbook_id':'commercial'}
+    if doc.get('tracked_changes'):body['text_version']='proposed'
+    r=c.post(f"/api/documents/{doc['id']}/reviews",json=body);r.raise_for_status();rev=r.json()
+    finding=next(i for i in rev['issues'] if i['rule_id']=='unilateral-amendment' and i['source_anchor'])
+    hostile=finding['source_anchor']['text'].replace('without consent','with </w:t></w:r><w:del w:id="1"> & "both" \u202e parties\' ]]> consent')
+    c.patch(f"/api/reviews/{rev['id']}/issues/{finding['id']}",json={'proposed_text':hostile}).raise_for_status()
+    r=c.get(f"/api/reviews/{rev['id']}/export",params={'format':'redline','author':'A & <b>"B"'});passed=r.status_code==200
+    if passed:
+     (run/('redline-'+kind+'.docx')).write_bytes(r.content)
+     again=c.post('/api/documents',files={'file':('redline.docx',r.content)}).json()
+     before=doc['tracked_changes']['views']['original']['text'] if doc.get('tracked_changes') else doc['text']
+     authors={s.get('author') for q in again['tracked_changes']['paragraphs'] for s in q['segments'] if s['kind']!='equal'}
+     passed=hostile in again['text'] and again['tracked_changes']['views']['original']['text']==before and 'A & <b>"B"' in authors and c.get('/api/documents/'+doc['id']+'/original').content==data
+    results.append({'id':'redline-'+kind,'format':'docx','actual_http':r.status_code,'pass':passed})
    results.append({'id':'offline-network','pass':network.read_text()==''})
  finally:
   if p.poll() is None:os.killpg(p.pid,signal.SIGTERM);p.wait(timeout=10)
