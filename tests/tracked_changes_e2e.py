@@ -5,6 +5,7 @@ original version, and follow a citation to the right paragraph. Localhost only.
 """
 import json
 import os
+import re
 from pathlib import Path
 import signal
 import socket
@@ -18,7 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tests.test_tracked_changes import CAP, dele, docx, ins, run
+from tests.test_tracked_changes import CAP, cell, dele, docx, ins, mark, run, table
 
 ARTIFACTS = ROOT / "artifacts"
 ARTIFACTS.mkdir(exist_ok=True)
@@ -89,12 +90,40 @@ def main():
                     if anchor:
                         assert original[anchor["start"]:anchor["end"]] == anchor["text"]
                 assert client.get(f"/api/documents/{doc['id']}/original").content == data
+
+                # Cell-level revisions: each version cites its own cell.
+                clause = "Each party's aggregate liability will not exceed the fees paid in the preceding {} months."
+                cells = docx(table(cell("Cap") + cell(clause.format(24), mark("cellDel")) + cell(clause.format(36), mark("cellIns")), cell("Top", mark("cellMerge", vMerge="rest"))))
+                stored = client.post("/api/documents", files={"file": ("cells.docx", cells)}).raise_for_status().json()
+                page.reload()
+                page.locator(".doc-row", has_text="cells.docx").click()
+                expect(page.get_by_role("heading", level=2, name="cells.docx")).to_be_visible(timeout=15000)
+                page.get_by_role("tab", name="Extracted source").click()
+                expect(page.locator("del.tc-del", has_text="24 months")).to_be_visible()
+                expect(page.locator("ins.tc-ins", has_text="36 months")).to_have_attribute("title", re.compile("Cell Author"))
+                expect(page.locator(".source-block", has_text="Top")).to_contain_text("cell merged")
+                for version, months, change, number in (("proposed", "36", "inserted", 3), ("original", "24", "deleted", 2)):
+                    page.get_by_label("Review against").select_option("commercial")
+                    page.get_by_label("Text to analyze").select_option(version)
+                    page.get_by_role("button", name="Run review", exact=True).click()
+                    expect(page.get_by_text(f"Saved review: {version}")).to_be_visible(timeout=20000)
+                    page.get_by_role("tab", name="Findings").click()
+                    page.locator(".issue-card", has_text="liability-cap").first.click()
+                    expect(page.locator(".finding-detail blockquote")).to_have_text(clause.format(months))
+                    page.get_by_role("button", name="View in source").first.click()
+                    highlighted = page.locator(".source-highlight")
+                    expect(highlighted).to_have_count(1)
+                    expect(highlighted).to_contain_text(f"Table 1, row 1, cell {number} · cell {change}")
+                    expect(highlighted).to_contain_text(f"{months} months")
+                    page.screenshot(path=RUN / f"cells-{version}.png", full_page=True)
+                assert client.get(f"/api/documents/{stored['id']}/original").content == cells
                 assert not outside and NETWORK.read_text() == ""
                 browser.close()
         result = {"author": "Ethan", "status": "PASS", "run": str(RUN.relative_to(ROOT)),
                   "checks": ["redline shows insertions and deletions with screen-reader labels",
                              "reviewer chooses original version", "citation highlights the original-version paragraph",
                              "export records the analyzed version with exact anchors", "original bytes unchanged",
+                             "cell insertion, deletion and merge are labeled", "cell citations highlight the right cell in both versions",
                              "no outbound requests"]}
         (RUN / "result.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result))

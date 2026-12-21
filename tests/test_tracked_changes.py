@@ -141,10 +141,92 @@ def test_version_choice_is_required_and_checked():
         document_view(plain, "original")
 
 
-def test_unsupported_tracked_structures_are_rejected():
-    cell = '<w:tbl><w:tr><w:tc><w:tcPr><w:cellIns w:id="1" w:author="A"/></w:tcPr><w:p>' + run("x") + "</w:p></w:tc></w:tr></w:tbl>"
-    with pytest.raises(ParseError, match="table-cell"):
-        extract(docx(cell))
+def cell(content, mark=""):
+    content = content if content.startswith("<w:") else run(content)
+    return f'<w:tc><w:tcPr><w:tcW w:w="100" w:type="dxa"/>{mark}</w:tcPr><w:p>{content}</w:p></w:tc>'
+
+
+def table(*rows):
+    return '<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="100"/></w:tblGrid>' + "".join(
+        r if r.startswith("<w:tr>") else f"<w:tr>{r}</w:tr>" for r in rows) + "</w:tbl><w:p/>"
+
+
+def mark(name, author="Cell Author", **attributes):
+    extra = "".join(f' w:{k}="{v}"' for k, v in attributes.items())
+    return f'<w:{name} w:id="20" w:author="{author}" w:date="2026-11-09T00:00:00Z"{extra}/>'
+
+
+def both(document):
+    tracked = document["tracked_changes"]
+    return [b["text"] for b in document["blocks"]], [b["text"] for b in tracked["views"]["original"]["blocks"]]
+
+
+def test_inserted_and_deleted_cells_resolve_in_both_versions():
+    document = extract(docx(table(cell("Fee") + cell("Old cap", mark("cellDel")) + cell("New cap", mark("cellIns")) + cell("Term"))))
+    assert both(document) == (["Fee", "New cap", "Term"], ["Fee", "Old cap", "Term"])
+    tracked = document["tracked_changes"]
+    assert [p["cell_change"] for p in tracked["paragraphs"]] == [None, "deleted", "inserted", None]
+    assert tracked["paragraphs"][2]["segments"] == [{"kind": "insert", "text": "New cap", "author": "Cell Author", "date": "2026-11-09T00:00:00Z"}]
+    assert "1 inserted, 1 deleted, 0 with a merge" in tracked["summary"]
+    for version, text, number in (("proposed", "New cap", 3), ("original", "Old cap", 2)):
+        view = document_view(document, version)
+        block = next(b for b in view["blocks"] if b["text"] == text)
+        assert (block["row"], block["cell"]) == (1, number) and view["text"][block["start"]:block["end"]] == text
+
+
+def test_cell_marks_combine_with_run_and_row_marks():
+    row_deleted = f"<w:tr><w:trPr>{mark('del')}</w:trPr>" + cell("Never final", mark("cellIns")) + cell("Gone") + "</w:tr>"
+    document = extract(docx(table(cell(run("keep ") + dele("cut", "Run Author"), mark("cellIns")) + cell(ins("x") + run("y"), mark("cellDel")) + cell("z"), row_deleted)))
+    assert both(document) == (["keep ", "z"], ["y", "z", "Gone"])
+    segments = document["tracked_changes"]["paragraphs"][0]["segments"]
+    assert [(s["kind"], s["author"]) for s in segments] == [("insert", "Cell Author"), ("inserted_then_deleted", "Run Author")]
+
+
+def test_nested_tables_follow_every_enclosing_row_and_cell():
+    nested = table(cell("Inner"))
+    outer = f'<w:tc><w:tcPr>{mark("cellIns")}</w:tcPr>{nested}</w:tc>'
+    deleted_row = f"<w:tr><w:trPr>{mark('del')}</w:trPr><w:tc><w:tcPr/>{table(cell('Row inner'))}</w:tc></w:tr>"
+    document = extract(docx(table(cell("Base") + outer, deleted_row)))
+    assert both(document) == (["Base", "Inner"], ["Base", "Row inner"])
+
+
+def test_multi_paragraph_cells_never_join_across_cells():
+    two = f'<w:tc><w:tcPr>{mark("cellDel")}</w:tcPr><w:p>{run("One")}</w:p><w:p>{run("Two")}</w:p></w:tc>'
+    document = extract(docx(table(cell("A") + two + cell("B"))))
+    assert both(document) == (["A", "B"], ["A", "One", "Two", "B"])
+
+
+def test_cell_merges_and_splits_keep_words_and_are_labeled():
+    merged = extract(docx(table(cell("Top", mark("cellMerge", vMerge="rest")), cell("<w:r/>", mark("cellMerge", vMerge="cont")))))
+    assert both(merged) == (["Top"], ["Top"])
+    assert merged["tracked_changes"]["paragraphs"][0]["cell_change"] == "merged"
+    # The merge itself moves words with ordinary run marks.
+    moved = extract(docx(table(cell(run("Top ") + ins("Below"), mark("cellMerge", vMerge="rest")), cell(dele("Below"), mark("cellMerge", vMerge="cont")))))
+    assert both(moved) == (["Top Below"], ["Top ", "Below"])
+    split = extract(docx(table(cell("Top", mark("cellMerge", vMergeOrig="rest")), cell(ins("Now separate"), mark("cellMerge", vMergeOrig="cont")))))
+    assert both(split) == (["Top", "Now separate"], ["Top"])
+    assert split["tracked_changes"]["paragraphs"][1]["cell_change"] == "split"
+
+
+@pytest.mark.parametrize("content, attributes", [
+    (run("Hidden after merge"), {"vMerge": "cont"}),
+    (run("Hidden before split"), {"vMergeOrig": "cont"}),
+    (ins("Hidden insertion"), {"vMerge": "cont", "vMergeOrig": "cont"}),
+])
+def test_merge_that_hides_text_is_rejected(content, attributes):
+    with pytest.raises(ParseError, match="hides text"):
+        extract(docx(table(cell("Top", mark("cellMerge", vMerge="rest")), cell(content, mark("cellMerge", **attributes)))))
+
+
+def test_cell_citations_validate_only_in_their_version():
+    old = "Each party's aggregate liability will not exceed the fees paid in the preceding 24 months."
+    document = extract(docx(table(cell(old, mark("cellDel")) + cell(old.replace("24", "12"), mark("cellIns")))))
+    policy = Playbook.model_validate(yaml.safe_load((ROOT / "playbooks/commercial.yaml").read_text()))
+    for version, months in (("proposed", 12), ("original", 24)):
+        view = document_view(document, version)
+        issues, checks = analyze(view, policy)
+        assert next(c for c in checks if c["rule_id"] == "liability-cap")["properties"]["period_months"] == months
+        assert all(validate_evidence(i, view) for i in issues)
 
 
 def test_untracked_docx_extraction_is_unchanged():
