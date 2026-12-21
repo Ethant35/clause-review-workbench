@@ -24,6 +24,7 @@ from .models import Playbook, YAMLInput, ReviewInput, Decision, AIInput
 from .relations import InteractionLimit
 from .engine import analyze
 from .reports import export
+from .redline import MIME as DOCX_MIME, RedlineError, build_redline
 from .ai import assist, AIError
 from .parsing import document_view
 from .safety import EXTRACTION_REVISION, REVIEW_REVISION, WITHDRAWN_RULES, review_view, visual_check_current
@@ -369,11 +370,17 @@ def decision(id: str, issue_id: str, body: Decision):
     return next(i for i in review_view(rev)["issues"] if i["id"] == issue_id)
 
 @app.get("/api/reviews/{id}/export")
-def report(id: str, format: str = "json"):
-    if format not in {"json", "markdown", "docx"}: raise HTTPException(422, "Unknown export format")
+def report(id: str, format: str = "json", author: str = Query("Ethan", max_length=200)):
+    if format not in {"json", "markdown", "docx", "redline"}: raise HTTPException(422, "Unknown export format")
     rev = require("reviews", id)
     doc = document_view(require("documents", rev["document_id"]), rev.get("text_version"))
     verify_document_original(doc)
+    if format == "redline":
+        try:
+            data = build_redline(rev, doc, store.source_path(doc["id"]).read_bytes(), author)
+        except RedlineError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return Response(data, media_type=DOCX_MIME, headers={"Content-Disposition": f'attachment; filename="redline-{id}.docx"'})
     data, mime, ext = export(rev, doc, format)
     return Response(data, media_type=mime, headers={"Content-Disposition": f'attachment; filename="review-{id}.{ext}"'})
 

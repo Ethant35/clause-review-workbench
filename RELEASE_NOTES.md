@@ -18,6 +18,10 @@ Author: Ethan. December 2026. Analysis revision 7; extraction remains 6.
   chosen by the reviewer; citations, exports and comparison use that version. Original
   bytes are unchanged. Cell-level table revisions are still rejected. Extraction
   revision stays 6: untracked files extract exactly as before.
+- DOCX redline export: a reviewer can write a proposed edit in a finding and download
+  a new Word file with tracked changes and comments. Formatting, other authors' changes
+  and the stored original are preserved. Every file passes a read-back check first.
+  Microsoft Word compatibility is not yet verified.
 
 Method and limits: docs/legal-evaluation.md and evidence/rule-coverage/.
 These are clause-detection counts, not legal accuracy. No independent lawyer review.

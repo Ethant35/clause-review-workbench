@@ -32,3 +32,5 @@ Review revision and extraction revision are distinct. Review revision 4 changes 
 
 
 Withdrawn rules: `safety.WITHDRAWN_RULES` lists rule ids that are not analyzed. The engine returns a `WITHDRAWN` check and no findings or related-clause effects for them, in any policy. `review_view` adds an `unsupported_notice` for commercial reviews; the UI and all exports show it. `/api/health` lists withdrawn rules.
+
+Redline export (`redline.py`) patches the original package instead of rebuilding it. It changes only `word/document.xml`, the comments part, its relationship and content-type entries, and `lastModifiedBy`/`modified`; other parts are copied byte for byte. Edits are reviewer-authored `proposed_text`, compared word by word with the cited passage. Paragraphs are found by recorded location and must match the citation exactly. New insertions never sit inside another author's `w:ins`. The result is extracted again and must reproduce the source when rejected and the edited text when accepted; otherwise the API returns 422.
