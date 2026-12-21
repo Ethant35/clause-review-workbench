@@ -21,12 +21,12 @@ https://github.com/Ethant35/clause-review-workbench/releases/tag/v1.5.1
 
 A packaged release needs the full build, notarize, publish and verify process.
 
-## Last qualification: main at b6ff761, December 21, 2026
+## Last qualification: vite 6.4.6 (PR #17), December 21, 2026
 
 `scripts/clean_acceptance.sh` passed: 224 Python tests + 10 subtests, adversarial
 90/90, interactions 98/98, frontend readiness 14/14, zoom 9/9, tracked-change and
 redline browser tests, upgrades from v1.0.0, v1.0.1 and v1.1.0, and load. revision_e2e,
-review_context_e2e and usability_frontend passed.
+review_context_e2e and usability_frontend last passed at b6ff761, before the vite update.
 
 ## Deferred checks
 
@@ -35,12 +35,10 @@ review_context_e2e and usability_frontend passed.
   hand-built XML.
 - Optional paid AI provider tests. No paid calls have been made.
 
-## Open decision
+## Dependency audit
 
-- `npm audit` reports vite 6.4.5 (critical, network-exposed dev server) and semver
-  6.3.1 (moderate). Both are build-only; the dev server binds to 127.0.0.1 and runtime
-  dependencies report 0. The main checkout has uncommitted edits of unknown origin
-  (Dec 14) that move vite to 6.4.6. Ethan decides whether to commit them.
+- vite 6.4.6 (PR #17) clears the critical advisory GHSA-p4f5-76q4-ffq7. `npm audit`
+  still reports semver 6.3.1 (moderate, build-only). Runtime dependencies report 0.
 
 ## Limits
 
