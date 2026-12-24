@@ -91,7 +91,7 @@ for (const { file, text } of added) {
 // 2b. A test file deleted, or an assertion removed from a test file that still exists.
 for (const f of deleted) if (isTest(f)) flag('test-deleted', f, 'file deleted');
 for (const { file, text } of removed) {
-  if (isTest(file) && !deleted.includes(file) && /\b(expect|assert|should)\b/.test(text)) {
+  if (isTest(file) && !deleted.includes(file) && /\b(expect|should)\b|\bassert(\b|[A-Z_]\w*)/.test(text)) {
     // Reviewed locator correction, not an assertion waiver: accessibility adds
     // multiple status regions. Only this exact replacement may retain the check.
     // The browser regression still checks persisted notes and decisions (CR-12).

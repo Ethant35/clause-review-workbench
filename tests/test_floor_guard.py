@@ -7,12 +7,13 @@ import pytest
 GUARD = Path(__file__).resolve().parents[1] / "scripts/floor-guard.mjs"
 
 
-@pytest.mark.parametrize("mutation", ["skip", "assertion", "suppression", "stub", "threshold", "exception", "deleted"])
+@pytest.mark.parametrize("mutation", ["skip", "assertion", "unittest", "helper", "suppression", "stub", "threshold", "exception", "deleted"])
 def test_guard_blocks_weakened_changes(tmp_path, mutation):
     def git(*args):
         subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
     git("init", "-q")
     (tmp_path / "test_contract.py").write_text("def test_required():\n    assert 2 == 2\n")
+    (tmp_path / "test_unittest.py").write_text("class T(TestCase):\n    def test_required(self):\n        self.assertEqual(2, 2)\n        assert_valid(2)\n")
     (tmp_path / "CONSTRAINTS.md").write_text("- Size: at most 10 files\n")
     git("add", ".")
     git("-c", "user.name=Ethan", "-c", "user.email=test@example.invalid", "commit", "-qm", "baseline")
@@ -21,6 +22,9 @@ def test_guard_blocks_weakened_changes(tmp_path, mutation):
     assert subprocess.run(command, cwd=tmp_path, capture_output=True).returncode == 0
     if mutation == "skip": (tmp_path / "test_new.py").write_text("@pytest.mark.skip\ndef test_x(): pass\n")
     elif mutation == "assertion": (tmp_path / "test_contract.py").write_text("def test_required():\n    pass\n")
+    elif mutation in ("unittest", "helper"):
+        path = tmp_path / "test_unittest.py"
+        path.write_text(path.read_text().replace("self.assertEqual(2, 2)" if mutation == "unittest" else "assert_valid(2)", "pass"))
     elif mutation == "suppression": (tmp_path / "new.py").write_text("x = 1  # noqa\n")
     elif mutation == "stub": (tmp_path / "new.py").write_text("# TODO finish\n")
     elif mutation == "threshold": (tmp_path / "CONSTRAINTS.md").write_text("- Size: at most 100 files\n")
