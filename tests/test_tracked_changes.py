@@ -7,6 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import pytest
 import yaml
 from docx import Document
+from lxml import etree
 
 from backend.workbench.engine import analyze, validate_evidence
 from backend.workbench.models import Playbook
@@ -16,8 +17,12 @@ W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 ROOT = __import__("pathlib").Path(__file__).parents[1]
 
 
-def docx(body):
-    """A real python-docx package whose body is replaced by the given XML."""
+def docx(body, slim=False):
+    """A real python-docx package whose body is replaced by the given XML.
+
+    slim=True keeps only the default styles. The stock template has about 18,000 style
+    elements, and extract() parses them again for every document. Use it for generated cases.
+    """
     base = BytesIO()
     Document().save(base)
     out = BytesIO()
@@ -29,6 +34,11 @@ def docx(body):
                 sect = re.search(r"<w:sectPr.*</w:sectPr>", xml, re.S).group(0)
                 xml = re.sub(r"<w:body>.*</w:body>", f"<w:body>{body}{sect}</w:body>", xml, flags=re.S)
                 data = xml.encode()
+            elif slim and item.filename in ("word/styles.xml", "word/stylesWithEffects.xml"):
+                styles = etree.fromstring(data)
+                for style in styles.xpath("w:latentStyles | w:style[not(@w:default='1')]", namespaces=styles.nsmap):
+                    styles.remove(style)
+                data = etree.tostring(styles)
             dst.writestr(item, data)
     return out.getvalue()
 
