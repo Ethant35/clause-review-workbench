@@ -81,6 +81,9 @@ const STUBS = /throw new (Error|NotImplemented).*[Nn]ot implemented|catch\s*\(\w
 // 2. A test made easier (added skips).
 const SKIPS = /\.(skip|todo)\b|\bxit\(|\bxdescribe\(|@pytest\.mark\.skip|t\.Skip\(/;
 
+// Lines that can fail a test, including unittest methods, assert_* helpers and pytest or raise forms.
+const ASSERTIONS = /\b(expect|should)\b|\bassert(\b|[A-Z_]\w*)|\bself\.fail\b|\bpytest\.(raises|fail)\b|\braise (AssertionError|SystemExit)\b/;
+
 for (const { file, text } of added) {
   if (SUPPRESSIONS.test(text)) flag('silenced-checker', file, text);
   if (STUBS.test(text)) flag('unfinished-work', file, text);
@@ -91,7 +94,7 @@ for (const { file, text } of added) {
 // 2b. A test file deleted, or an assertion removed from a test file that still exists.
 for (const f of deleted) if (isTest(f)) flag('test-deleted', f, 'file deleted');
 for (const { file, text } of removed) {
-  if (isTest(file) && !deleted.includes(file) && /\b(expect|should)\b|\bassert(\b|[A-Z_]\w*)/.test(text)) {
+  if (isTest(file) && !deleted.includes(file) && ASSERTIONS.test(text)) {
     // Reviewed locator correction, not an assertion waiver: accessibility adds
     // multiple status regions. Only this exact replacement may retain the check.
     // The browser regression still checks persisted notes and decisions (CR-12).

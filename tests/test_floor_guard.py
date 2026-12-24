@@ -34,6 +34,25 @@ def test_guard_blocks_weakened_changes(tmp_path, mutation):
     assert subprocess.run(["node", str(GUARD), "--base", "missing-ref"], cwd=tmp_path, capture_output=True).returncode == 2
 
 
+@pytest.mark.parametrize("line", [
+    "self.assertEqual(result, 2)", "self.assertRaisesRegex(ValueError, 'x', call)", "self.fail('unreachable')",
+    "with pytest.raises(ValueError):", "raise AssertionError('missing result')", "raise SystemExit(1)",
+])
+def test_guard_reports_every_removed_assertion_form(tmp_path, line):
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+    git("init", "-q")
+    path = tmp_path / "test_contract.py"
+    path.write_text(f"setup = 1\n{line}\n")
+    git("add", ".")
+    git("-c", "user.name=Ethan", "-c", "user.email=test@example.invalid", "commit", "-qm", "baseline")
+    path.write_text("setup = 1\n")
+    result = subprocess.run(["node", str(GUARD), "--base", "HEAD"], cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode == 1 and "[assertion-removed] test_contract.py" in result.stderr
+    path.write_text(f"setup = 2\n{line}\n")
+    assert subprocess.run(["node", str(GUARD), "--base", "HEAD"], cwd=tmp_path, capture_output=True).returncode == 0
+
+
 @pytest.mark.parametrize("replacement", ["exact", "missing", "different"])
 def test_status_locator_exception_requires_exact_replacement(tmp_path, replacement):
     def git(*args):
