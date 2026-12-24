@@ -80,7 +80,7 @@ remain in the local evidence directory. Final checks above passed.
 
 ## Legal-quality evidence and limits
 
-`cuad-evaluation.json` reports all 102 contracts in CUAD's public test split across
+`cuad-evaluation.json` ([archived](../ARCHIVE.md)) reports all 102 contracts in CUAD's public test split across
 four mappings. All completed, with no omitted failures or recognizer tuning.
 The benchmark found material detection gaps: 22/44 labeled cap contracts and
 11/29 convenience-termination contracts were located by the mapped app rules.
