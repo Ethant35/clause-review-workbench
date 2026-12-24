@@ -256,12 +256,18 @@ def extract(data: bytes):
             tracked_paragraphs = []
             # Preserve XML document order, including paragraphs inside table cells.
             from docx.text.paragraph import Paragraph
+            position = _cell_positions(doc.element.body, ns)
+            # python-docx scans every style for each paragraph without its own style.
+            paragraph_styles = {}
             for i, elem in enumerate(doc.element.body.iter(ns + "p"), 1):
                 p = Paragraph(elem, doc)
+                if elem.style not in paragraph_styles:
+                    paragraph_styles[elem.style] = p.style
+                paragraph_style = paragraph_styles[elem.style]
                 # Automatic numbering is not present in Paragraph.text. Do not
                 # invent section labels or silently lose cross-reference targets.
                 num = elem.find(ns + "pPr/" + ns + "numPr")
-                style = p.style
+                style = paragraph_style
                 visited = set()
                 while num is None and style is not None and style.style_id not in visited:
                     visited.add(style.style_id)
@@ -272,30 +278,22 @@ def extract(data: bytes):
                     if num_id is None or num_id.get(ns + "val") != "0":
                         raise ParseError("DOCX automatic numbering is unsupported because section labels would be lost. Supply a text-based PDF or convert numbering to literal text.")
                 if tracked:
-                    kind = "heading" if p.style and p.style.name.startswith(("Heading", "Title")) else "paragraph"
+                    kind = "heading" if paragraph_style and paragraph_style.name.startswith(("Heading", "Title")) else "paragraph"
                     location, metadata = f"Paragraph {i}", {}
                     cell = next((a for a in elem.iterancestors() if a.tag == ns + "tc"), None)
                     if cell is not None:
-                        row = cell.getparent()
-                        table = row.getparent()
-                        table_number = list(doc.element.body.iter(ns + "tbl")).index(table) + 1
-                        row_number = list(table.iterchildren(ns + "tr")).index(row) + 1
-                        cell_number = list(row.iterchildren(ns + "tc")).index(cell) + 1
+                        table_number, row_number, cell_number = position(cell)
                         metadata = {"table": table_number, "row": row_number, "cell": cell_number}
                         location += f" · Table {table_number}, row {row_number}, cell {cell_number}"
                     tracked_paragraphs.append(_tracked_paragraph(elem, ns, kind, location, metadata))
                     continue
                 if p.text.strip():
-                    kind = "heading" if p.style and p.style.name.startswith(("Heading", "Title")) else "paragraph"
+                    kind = "heading" if paragraph_style and paragraph_style.name.startswith(("Heading", "Title")) else "paragraph"
                     location = f"Paragraph {i}"
                     metadata = {}
                     cell = next((a for a in elem.iterancestors() if a.tag == ns + "tc"), None)
                     if cell is not None:
-                        row = cell.getparent()
-                        table = row.getparent()
-                        table_number = list(doc.element.body.iter(ns + "tbl")).index(table) + 1
-                        row_number = list(table.iterchildren(ns + "tr")).index(row) + 1
-                        cell_number = list(row.iterchildren(ns + "tc")).index(cell) + 1
+                        table_number, row_number, cell_number = position(cell)
                         metadata = {"table": table_number, "row": row_number, "cell": cell_number}
                         location += f" · Table {table_number}, row {row_number}, cell {cell_number}"
                     rows.append((p.text, None, kind, location))
@@ -334,6 +332,22 @@ def extract(data: bytes):
         tracked_changes["views"] = {"original": {"text": original_text, "blocks": original_blocks}}
         result["tracked_changes"] = tracked_changes
     return result
+
+
+def _cell_positions(body, ns):
+    """Return a lookup of one-based (table, row, cell) numbers, counting each table and row once."""
+    tables = {table: number for number, table in enumerate(body.iter(ns + "tbl"), 1)}
+    rows, cells = {}, {}
+
+    def position(cell):
+        row = cell.getparent()
+        table = row.getparent()
+        if row not in rows:
+            rows.update((item, number) for number, item in enumerate(table.iterchildren(ns + "tr"), 1))
+        if cell not in cells:
+            cells.update((item, number) for number, item in enumerate(row.iterchildren(ns + "tc"), 1))
+        return tables[table], rows[row], cells[cell]
+    return position
 
 
 def _build_blocks(rows, block_metadata, prefix):
