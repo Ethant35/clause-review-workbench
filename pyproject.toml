@@ -17,3 +17,5 @@ package = false
 [tool.pytest.ini_options]
 pythonpath = [".", "backend"]
 testpaths = ["tests"]
+# Sync tools leave copies such as "test_recovery 2.py"; pytest would run them as extra tests.
+addopts = ["--ignore-glob=* [0-9].py"]
