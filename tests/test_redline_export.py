@@ -239,7 +239,7 @@ def test_any_edit_over_any_tracked_paragraph_round_trips(segments, proposed):
         inner = f"<w:r>{body}</w:r>"
         tag = {"insert": "ins", "delete": "del"}.get(kind)
         return f'<w:{tag} w:id="1" w:author="A">{inner}</w:{tag}>' if tag else inner
-    data = docx("<w:p>" + "".join(xml(k, t) for k, t in segments) + "</w:p><w:p>" + run("Tail.") + "</w:p>")
+    data = docx("<w:p>" + "".join(xml(k, t) for k, t in segments) + "</w:p><w:p>" + run("Tail.") + "</w:p>", slim=True)
     document = extract(data)
     if document["blocks"][0]["location"] != "Paragraph 1":
         return
@@ -247,6 +247,8 @@ def test_any_edit_over_any_tracked_paragraph_round_trips(segments, proposed):
     version = "proposed" if document.get("tracked_changes") else None
     result = build_redline(review([issue(document, "b1", proposed_text=proposed)], version), document, data)
     assert views(result) == ([proposed, *before[0][1:]], before[1])
+    # Word shows a plain w:t inside w:del as live text, and extract() cannot see that mistake.
+    assert not part(result).findall(f".//{NS}del//{NS}t")
 
 
 @settings(max_examples=200, deadline=None)
