@@ -34,7 +34,8 @@ downloads or model requests occur in the evaluation runner.
 .venv/bin/python scripts/evaluate_cuad.py /path/to/data.zip /path/to/results.json
 ```
 
-Results and per-contract records: `evidence/revisions/cuad-evaluation.json`.
+Results and per-contract records: `evidence/revisions/cuad-evaluation.json`
+(archived, see [evidence/ARCHIVE.md](../evidence/ARCHIVE.md)).
 Counts describe this frozen diagnostic, not performance across all contracts.
 
 ## Results
@@ -134,7 +135,8 @@ scope differs and independent scope adjudication has not occurred.
 | Anti-Assignment | 62 / 72 | 10 | 5 / 30 |
 | Termination For Convenience | 15 / 29 | 14 | 20 / 73 |
 
-The full new record is `evidence/release-1.5.1/cuad-development.json`; the original
+The full new record is `evidence/release-1.5.1/cuad-development.json`
+(archived, see [evidence/ARCHIVE.md](../evidence/ARCHIVE.md)); the original
 October 28 record is preserved. Do not describe the comparison as independent
 held-out improvement. False positives/negatives above are label-alignment terms,
 not adjudicated legal errors. No stronger legal-quality claim follows from release.
@@ -213,7 +215,8 @@ wrongly reported as "exclusion only". (2) Two scope phrases were excluded from c
 presence ("cap does not exclude…", "subject to the liability cap") because the
 synthetic regression corpus showed them miscounted. (3) The convenience matcher was
 removed when the rule was withdrawn. Rerunning held-out with the shipped engine
-changed no per-contract cap result (`cuad-held-out-shipped.json`).
+changed no per-contract cap result (`cuad-held-out-shipped.json`,
+archived, see [evidence/ARCHIVE.md](../evidence/ARCHIVE.md)).
 
 **Exposed test split, for reference only:** caps 43/44 and anti-assignment 62/72
 located; convenience withdrawn. These are not held-out results.
