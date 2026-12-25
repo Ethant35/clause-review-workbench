@@ -3,6 +3,9 @@ import uuid
 import time
 from contextvars import ContextVar
 DEADLINE = ContextVar("review_deadline", default=float("inf"))
+# Normalized text for one analysis. analyze() drops it on return, so no contract
+# text outlives the review.
+NORMALIZED = ContextVar("review_normalized", default=None)
 import regex
 from .models import Playbook
 from .relations import analyze_relations
@@ -157,6 +160,15 @@ def relation_response(relation):
             "propose a separate cap with a stated amount and period, and explain how the limits interact.")
 
 def normalized(text):
+    cache = NORMALIZED.get()
+    if cache is None:
+        return _normalize(text)
+    result = cache.get(text)
+    if result is None:
+        result = cache[text] = _normalize(text)
+    return result
+
+def _normalize(text):
     text = text.replace("’", "'").replace("–", "-").replace("\n", " ")
     for word, number in {"twelve":"12", "thirty":"30", "sixty":"60", "ninety":"90"}.items():
         text = regex.sub(r"\b" + word + r"\b", number, text, flags=regex.I)
@@ -193,6 +205,13 @@ def make_issue(rule, block, explanation, confidence="OBJECTIVE"):
 
 def analyze(document, playbook: Playbook):
     DEADLINE.set(time.monotonic() + 5)
+    token = NORMALIZED.set({})
+    try:
+        return _analyze(document, playbook)
+    finally:
+        NORMALIZED.reset(token)
+
+def _analyze(document, playbook):
     issues, checks = [], []
     for rule in playbook.rules:
         if rule.id in WITHDRAWN_RULES:
